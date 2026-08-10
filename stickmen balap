@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balapan Stickman HTML5</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e2f;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .game-container {
+            background-color: #2b2b40;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        canvas {
+            background-color: #3a3a55;
+            border-radius: 8px;
+            border: 2px solid #555577;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .controls {
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3);
+        }
+
+        button:hover {
+            background-color: #ff6b81;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            height: 25px;
+            color: #2ed573;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>🏁 Grand Prix Stickman 🏁</h1>
+        <canvas id="raceCanvas" width="700" height="300"></canvas>
+        
+        <div class="controls">
+            <button id="startBtn" onclick="startRace()">Mulai Balapan!</button>
+        </div>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('raceCanvas');
+        const ctx = canvas.getContext('2d');
+        const resultDiv = document.getElementById('result');
+        const startBtn = document.getElementById('startBtn');
+
+        let isRacing = false;
+        let animationId;
+
+        // Data Pelari Stickman
+        const runners = [
+            { id: 1, name: "Stick Merah", color: "#ff4757", x: 50, y: 70, speed: 0, frame: 0 },
+            { id: 2, name: "Stick Biru", color: "#1e90ff", x: 50, y: 150, speed: 0, frame: 0 },
+            { id: 3, name: "Stick Hijau", color: "#2ed573", x: 50, y: 230, speed: 0, frame: 0 }
+        ];
+
+        const finishLine = 630;
+
+        // Gambar Lintasan
+        function drawTrack() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Garis Lintasan Pembatas
+            ctx.strokeStyle = "#555577";
+            ctx.lineWidth = 2;
+            for (let i = 1; i <= 2; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, i * 100);
+                ctx.lineTo(canvas.width, i * 100);
+                ctx.stroke();
+            }
+
+            // Garis Finish (Papan Catur)
+            const tileSize = 10;
+            for (let y = 0; y < canvas.height; y += tileSize) {
+                for (let x = finishLine; x < finishLine + 20; x += tileSize) {
+                    ctx.fillStyle = ((x + y) / tileSize) % 2 === 0 ? "#ffffff" : "#000000";
+                    ctx.fillRect(x, y, tileSize, tileSize);
+                }
+            }
+        }
+
+        // Gambar Stickman dengan Animasi Berlari
+        function drawStickman(runner) {
+            const { x, y, color, frame } = runner;
+
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+
+            // Kepala
+            ctx.arc(x, y - 20, 8, 0, Math.PI * 2);
+
+            // Badan
+            ctx.moveTo(x, y - 12);
+            ctx.lineTo(x, y + 10);
+
+            // Animasi Kaki & Tangan Berdasarkan Frame
+            const legAngle = Math.sin(frame) * 12;
+            const armAngle = Math.cos(frame) * 10;
+
+            // Tangan
+            ctx.moveTo(x, y - 5);
+            ctx.lineTo(x - armAngle, y + 5);
+            ctx.moveTo(x, y - 5);
+            ctx.lineTo(x + armAngle, y + 5);
+
+            // Kaki
+            ctx.moveTo(x, y + 10);
+            ctx.lineTo(x - legAngle, y + 25);
+            ctx.moveTo(x, y + 10);
+            ctx.lineTo(x + legAngle, y + 25);
+
+            ctx.stroke();
+        }
+
+        // Update Pergerakan Balapan
+        function update() {
+            drawTrack();
+            let winner = null;
+
+            runners.forEach(runner => {
+                if (isRacing) {
+                    // Kecepatan acak tiap frame agar balapan dinamis
+                    runner.speed = Math.random() * 2 + 1;
+                    runner.x += runner.speed;
+                    runner.frame += 0.2; // Kecepatan gerakan kaki
+
+                    // Cek Pemenang
+                    if (runner.x >= finishLine && !winner) {
+                        winner = runner;
+                    }
+                }
+
+                drawStickman(runner);
+            });
+
+            if (winner) {
+                isRacing = false;
+                resultDiv.innerHTML = `🏆 Selamat! **${winner.name}** Menang! 🎉`;
+                startBtn.disabled = false;
+                cancelAnimationFrame(animationId);
+                return;
+            }
+
+            if (isRacing) {
+                animationId = requestAnimationFrame(update);
+            }
+        }
+
+        // Jalankan Balapan
+        function startRace() {
+            // Reset Posisi
+            runners.forEach(runner => {
+                runner.x = 50;
+                runner.frame = 0;
+            });
+
+            resultDiv.innerHTML = "Balapan Sedang Berlangsung...";
+            startBtn.disabled = true;
+            isRacing = true;
+            update();
+        }
+
+        // Gambar Tampilan Awal
+        drawTrack();
+        runners.forEach(drawStickman);
+    </script>
+</body>
+</html>
