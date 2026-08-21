@@ -1,319 +1,1924 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grand Prix Stickman</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Grand Prix Stickman</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at top,#24345f 0%,#0b1020 45%,#05070d 100%);
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 35px;
+    background:rgba(5,8,18,.85);
+    border-bottom:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+    position:relative;
+    z-index:10;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:24px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:#00eaff;
+}
+
+.logoIcon{
+    width:40px;
+    height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#00eaff,#0066ff);
+    border-radius:12px;
+    box-shadow:0 0 25px rgba(0,234,255,.4);
+}
+
+nav{
+    display:flex;
+    gap:10px;
+}
+
+nav button{
+    border:none;
+    color:white;
+    background:rgba(255,255,255,.07);
+    padding:11px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:14px;
+    transition:.2s;
+}
+
+nav button:hover{
+    background:#00bcd4;
+    transform:translateY(-2px);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    text-align:center;
+    padding:35px 15px 25px;
+}
+
+.hero h1{
+    font-size:clamp(38px,6vw,75px);
+    font-weight:1000;
+    letter-spacing:3px;
+    text-transform:uppercase;
+
+    background:linear-gradient(
+        90deg,
+        #ffffff,
+        #00eaff,
+        #ff2bd6,
+        #ffffff
+    );
+
+    background-size:300%;
+    -webkit-background-clip:text;
+    color:transparent;
+
+    animation:titleMove 5s linear infinite;
+}
+
+@keyframes titleMove{
+    0%{background-position:0%}
+    100%{background-position:300%}
+}
+
+.subtitle{
+    margin-top:10px;
+    color:#9da9c5;
+    font-size:16px;
+}
+
+/* ================= GAME ================= */
+
+.gameWrapper{
+    width:min(1150px,94%);
+    margin:auto;
+}
+
+.game{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 280px;
+    gap:15px;
+}
+
+/* ================= CANVAS ================= */
+
+.canvasBox{
+    position:relative;
+    height:600px;
+    border-radius:24px;
+    overflow:hidden;
+    background:#101728;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.6),
+        0 0 50px rgba(0,234,255,.08);
+}
+
+canvas{
+    width:100%;
+    height:100%;
+    display:block;
+}
+
+/* ================= HUD ================= */
+
+.hud{
+    position:absolute;
+    top:15px;
+    left:15px;
+    right:15px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+
+    pointer-events:none;
+}
+
+.hudBox{
+    min-width:125px;
+    padding:12px 15px;
+
+    background:rgba(5,8,18,.75);
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:14px;
+    backdrop-filter:blur(12px);
+
+    box-shadow:0 8px 25px rgba(0,0,0,.3);
+}
+
+.hudLabel{
+    color:#7f8aa5;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.hudValue{
+    font-size:24px;
+    font-weight:900;
+    margin-top:3px;
+}
+
+.speed{
+    color:#00eaff;
+}
+
+/* ================= HP ================= */
+
+.hpContainer{
+    margin-top:6px;
+    width:100px;
+    height:7px;
+    border-radius:10px;
+    overflow:hidden;
+    background:#303849;
+}
+
+.hp{
+    height:100%;
+    width:100%;
+    background:linear-gradient(90deg,#00ff88,#ffe600,#ff3b5c);
+    transition:.2s;
+}
+
+/* ================= BOOST ================= */
+
+.boost{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+
+    width:190px;
+    padding:12px;
+
+    background:rgba(5,8,18,.8);
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,.12);
+}
+
+.boostTitle{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+    color:#b7c0d5;
+    margin-bottom:7px;
+}
+
+.boostBar{
+    height:10px;
+    border-radius:10px;
+    background:#282f40;
+    overflow:hidden;
+}
+
+.boostFill{
+    width:100%;
+    height:100%;
+    background:linear-gradient(90deg,#00eaff,#0077ff,#9b00ff);
+    box-shadow:0 0 15px #00eaff;
+}
+
+/* ================= SIDE PANEL ================= */
+
+.side{
+    background:rgba(8,12,25,.75);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:22px;
+    padding:20px;
+    backdrop-filter:blur(15px);
+}
+
+.panelTitle{
+    font-size:14px;
+    font-weight:900;
+    letter-spacing:1px;
+    margin-bottom:15px;
+    color:#8f9ab3;
+    text-transform:uppercase;
+}
+
+.racer{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px;
+    margin-bottom:9px;
+
+    border-radius:13px;
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.05);
+}
+
+.racer.active{
+    border-color:#00eaff;
+    box-shadow:0 0 20px rgba(0,234,255,.1);
+}
+
+.racerIcon{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:19px;
+    background:#161d31;
+}
+
+.racerName{
+    font-weight:bold;
+    font-size:14px;
+}
+
+.racerPos{
+    margin-left:auto;
+    color:#7e8ba8;
+}
+
+/* ================= CONTROLS ================= */
+
+.controls{
+    margin-top:20px;
+}
+
+.keyRow{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:8px;
+}
+
+.key{
+    width:43px;
+    height:38px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:9px;
+
+    background:#171e31;
+    border:1px solid #313b55;
+
+    color:#dce4f5;
+    font-weight:bold;
+
+    box-shadow:0 4px 0 #080b14;
+}
+
+.key.space{
+    width:130px;
+}
+
+.info{
+    margin-top:20px;
+    padding:14px;
+    border-radius:13px;
+    background:rgba(0,234,255,.05);
+    border:1px solid rgba(0,234,255,.1);
+
+    color:#9da9c5;
+    font-size:12px;
+    line-height:1.7;
+}
+
+/* ================= BUTTON ================= */
+
+.startBtn{
+    width:100%;
+    margin-top:20px;
+
+    padding:15px;
+
+    border:none;
+    border-radius:13px;
+
+    color:white;
+    font-size:15px;
+    font-weight:900;
+
+    cursor:pointer;
+
+    background:linear-gradient(
+        135deg,
+        #00bcd4,
+        #0066ff,
+        #8e2de2
+    );
+
+    box-shadow:
+        0 8px 25px rgba(0,110,255,.25);
+
+    transition:.2s;
+}
+
+.startBtn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 35px rgba(0,200,255,.3);
+}
+
+/* ================= OVERLAY ================= */
+
+.overlay{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:rgba(3,5,12,.72);
+    backdrop-filter:blur(8px);
+
+    z-index:5;
+}
+
+.overlay.hidden{
+    display:none;
+}
+
+.modal{
+    width:min(430px,90%);
+    padding:35px;
+    text-align:center;
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(22,30,55,.95),
+            rgba(8,12,25,.96)
+        );
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.6),
+        0 0 50px rgba(0,234,255,.08);
+}
+
+.modalIcon{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.modal h2{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.modal p{
+    color:#9da9c5;
+    margin-bottom:25px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    color:#66718b;
+    padding:30px;
+    font-size:12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:850px){
+
+    .game{
+        grid-template-columns:1fr;
+    }
+
+    .side{
+        order:2;
+    }
+
+    .canvasBox{
+        height:500px;
+    }
+
+    nav{
+        display:none;
+    }
+}
+
+@media(max-width:500px){
+
+    .canvasBox{
+        height:430px;
+    }
+
+    header{
+        padding:0 15px;
+    }
+
+    .hudBox{
+        min-width:90px;
+        padding:8px;
+    }
+
+    .hudValue{
+        font-size:18px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<!-- ================= MENU UTAMA ================= -->
-<div id="menu" class="page">
+<header>
 
-    <div class="menu-box">
+    <div class="logo">
+        <div class="logoIcon">🏁</div>
+        GRAND PRIX <span>STICKMAN</span>
+    </div>
 
-        <div class="flag">🏁</div>
+    <nav>
+        <button onclick="startGame()">🏁 PLAY</button>
+        <button onclick="showHelp()">🎮 HOW TO PLAY</button>
+        <button onclick="pauseGame()">⏸ PAUSE</button>
+    </nav>
 
-        <h1>GRAND PRIX <span>STICKMAN</span></h1>
+</header>
 
-        <p class="subtitle">
-            Race Fast • Dodge Rivals • Become Champion
-        </p>
 
-        <button onclick="startGame()" class="btn mulai">
+<section class="hero">
+
+    <h1>GRAND PRIX STICKMAN</h1>
+
+    <p class="subtitle">
+        Race Fast • Dodge Rivals • Become Champion
+    </p>
+
+</section>
+
+
+<div class="gameWrapper">
+
+<div class="game">
+
+    <!-- GAME AREA -->
+
+    <div class="canvasBox">
+
+        <canvas id="gameCanvas"></canvas>
+
+
+        <!-- HUD -->
+
+        <div class="hud">
+
+            <div class="hudBox">
+
+                <div class="hudLabel">
+                    Position
+                </div>
+
+                <div class="hudValue" id="position">
+                    1 / 3
+                </div>
+
+            </div>
+
+
+            <div class="hudBox">
+
+                <div class="hudLabel">
+                    Lap
+                </div>
+
+                <div class="hudValue">
+                    <span id="lap">1</span> / 3
+                </div>
+
+            </div>
+
+
+            <div class="hudBox">
+
+                <div class="hudLabel">
+                    Speed
+                </div>
+
+                <div class="hudValue speed">
+                    <span id="speed">0</span> KM/H
+                </div>
+
+            </div>
+
+
+            <div class="hudBox">
+
+                <div class="hudLabel">
+                    HP
+                </div>
+
+                <div class="hpContainer">
+                    <div class="hp" id="hp"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOOST -->
+
+        <div class="boost">
+
+            <div class="boostTitle">
+
+                <span>🚀 BOOST</span>
+
+                <span>SPACE</span>
+
+            </div>
+
+            <div class="boostBar">
+
+                <div
+                    class="boostFill"
+                    id="boost"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- OVERLAY -->
+
+        <div
+            class="overlay"
+            id="overlay"
+        >
+
+            <div class="modal">
+
+                <div
+                    class="modalIcon"
+                    id="modalIcon"
+                >
+                    🏁
+                </div>
+
+                <h2 id="modalTitle">
+                    READY?
+                </h2>
+
+                <p id="modalText">
+                    Siapkan mobilmu dan jadilah juara Grand Prix!
+                </p>
+
+                <button
+                    class="startBtn"
+                    onclick="startGame()"
+                >
+                    🏎️ MULAI BALAPAN
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SIDE PANEL -->
+
+    <aside class="side">
+
+        <div class="panelTitle">
+            🏆 RACERS
+        </div>
+
+
+        <div class="racer active">
+
+            <div class="racerIcon">
+                🏎️
+            </div>
+
+            <div>
+                <div class="racerName">
+                    YOU
+                </div>
+
+                <small>
+                    Stickman
+                </small>
+            </div>
+
+            <div
+                class="racerPos"
+                id="youPos"
+            >
+                #1
+            </div>
+
+        </div>
+
+
+        <div class="racer">
+
+            <div class="racerIcon">
+                🔴
+            </div>
+
+            <div>
+                <div class="racerName">
+                    SHADOW
+                </div>
+
+                <small>
+                    Rival
+                </small>
+            </div>
+
+            <div
+                class="racerPos"
+                id="rival1Pos"
+            >
+                #2
+            </div>
+
+        </div>
+
+
+        <div class="racer">
+
+            <div class="racerIcon">
+                🟣
+            </div>
+
+            <div>
+                <div class="racerName">
+                    PHANTOM
+                </div>
+
+                <small>
+                    Rival
+                </small>
+            </div>
+
+            <div
+                class="racerPos"
+                id="rival2Pos"
+            >
+                #3
+            </div>
+
+        </div>
+
+
+        <!-- CONTROLS -->
+
+        <div class="panelTitle controls">
+            🎮 CONTROL
+        </div>
+
+        <div class="keyRow">
+
+            <div class="key">
+                ←
+            </div>
+
+            <div class="key">
+                ↓
+            </div>
+
+            <div class="key">
+                ↑
+            </div>
+
+            <div class="key">
+                →
+            </div>
+
+        </div>
+
+        <div class="keyRow">
+
+            <div class="key">
+                A
+            </div>
+
+            <div class="key">
+                S
+            </div>
+
+            <div class="key">
+                W
+            </div>
+
+            <div class="key">
+                D
+            </div>
+
+        </div>
+
+        <div class="keyRow">
+
+            <div class="key space">
+                SPACE = BOOST 🚀
+            </div>
+
+        </div>
+
+
+        <div class="info">
+
+            <b>OBJECTIVE</b>
+
+            <br><br>
+
+            Finish 3 laps before
+            your rivals.
+
+            <br><br>
+
+            Hindari tabrakan dan
+            gunakan boost untuk
+            mendapatkan kecepatan
+            maksimal.
+
+        </div>
+
+
+        <button
+            class="startBtn"
+            onclick="startGame()"
+        >
             🏁 MULAI BALAPAN
         </button>
 
-        <button onclick="showHowTo()" class="btn">
-            🎮 CARA BERMAIN
-        </button>
+    </aside>
 
-        <button onclick="showSettings()" class="btn">
-            ⚙ SETTINGS
-        </button>
-
-        <button onclick="quitGame()" class="btn keluar">
-            ✕ EXIT / QUIT
-        </button>
-
-        <div class="footer">
-            GRAND PRIX STICKMAN
-            <span>v1.0</span>
-        </div>
-
-    </div>
+</div>
 
 </div>
 
 
-<!-- ================= GAME ================= -->
-<div id="game" class="game-page">
+<footer>
 
-    <!-- HUD -->
-    <div class="hud">
+    GRAND PRIX STICKMAN • v2.0
+    <br>
+    Built for GitHub Pages
 
-        <div class="hud-item">
-            <small>POSITION</small>
-            <b id="position">1 / 3</b>
-        </div>
+</footer>
 
-        <div class="hud-item">
-            <small>LAP</small>
-            <b><span id="lap">1</span> / 3</b>
-        </div>
 
-        <div class="hud-item hp">
-            <small>HP</small>
-            <div class="bar">
-                <div id="hpBar"></div>
-            </div>
-        </div>
+<script>
 
-        <div class="hud-item">
-            <small>SPEED</small>
-            <b><span id="speed">0</span> KM/H</b>
-        </div>
+/* =========================================================
+   CANVAS
+========================================================= */
 
-        <button onclick="pauseGame()" class="pause">
-            Ⅱ
-        </button>
+const canvas =
+    document.getElementById("gameCanvas");
 
-    </div>
+const ctx =
+    canvas.getContext("2d");
 
 
-    <!-- ARENA -->
-    <div class="arena">
+function resizeCanvas(){
 
-        <div class="lane lane1"></div>
-        <div class="lane lane2"></div>
+    const rect =
+        canvas.getBoundingClientRect();
 
-        <!-- GARIS FINISH -->
-        <div class="finish"></div>
+    canvas.width = rect.width;
+    canvas.height = rect.height;
 
-        <!-- STICKMAN PLAYER -->
-        <div id="player" class="stickman player">
+}
 
-            <div class="head"></div>
-            <div class="body"></div>
+resizeCanvas();
 
-            <div class="arm left"></div>
-            <div class="arm right"></div>
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
 
-            <div class="leg left-leg"></div>
-            <div class="leg right-leg"></div>
 
-        </div>
+/* =========================================================
+   GAME VARIABLES
+========================================================= */
 
+let running = false;
 
-        <!-- STICKMAN MERAH -->
-        <div class="stickman red">
+let paused = false;
 
-            <div class="head"></div>
-            <div class="body"></div>
+let speed = 0;
 
-            <div class="arm left"></div>
-            <div class="arm right"></div>
+let maxSpeed = 14;
 
-            <div class="leg left-leg"></div>
-            <div class="leg right-leg"></div>
+let playerX = 0.5;
 
-        </div>
+let roadOffset = 0;
 
+let distance = 0;
 
-        <!-- STICKMAN HIJAU -->
-        <div class="stickman green">
+let lap = 1;
 
-            <div class="head"></div>
-            <div class="body"></div>
+let hp = 100;
 
-            <div class="arm left"></div>
-            <div class="arm right"></div>
+let boost = 100;
 
-            <div class="leg left-leg"></div>
-            <div class="leg right-leg"></div>
+let lastTime = 0;
 
-        </div>
+let keys = {};
 
-        <div id="message" class="message">
-            READY?
-        </div>
 
-    </div>
+/* =========================================================
+   RIVALS
+========================================================= */
 
+let rivals = [
 
-    <!-- BOTTOM HUD -->
-    <div class="bottom">
+    {
+        x:0.35,
+        speed:8,
+        color:"#ff334f",
+        distance:0
+    },
 
-        <div>
-            <b>CONTROL</b>
-            <p>← → / A D</p>
-        </div>
+    {
+        x:0.65,
+        speed:7.5,
+        color:"#9b4dff",
+        distance:0
+    }
 
-        <div class="objective">
-            <b>OBJECTIVE</b>
-            <p>Finish 3 laps before your rivals!</p>
-        </div>
+];
 
-        <div class="boost">
-            <b>BOOST</b>
 
-            <div class="boost-bar">
-                <div id="boostBar"></div>
-            </div>
+/* =========================================================
+   KEYBOARD
+========================================================= */
 
-            <small>SPACE</small>
-        </div>
+document.addEventListener(
+    "keydown",
+    function(e){
 
-    </div>
+        keys[e.key.toLowerCase()] = true;
 
-</div>
+        if(
+            e.key === " " ||
+            e.code === "Space"
+        ){
 
+            e.preventDefault();
 
-<!-- ================= HOW TO ================= -->
-<div id="howTo" class="popup">
+        }
 
-    <div class="popup-box">
+        if(e.key === "p"){
 
-        <button onclick="closePopup('howTo')" class="close">
-            ×
-        </button>
+            pauseGame();
 
-        <h2>🎮 CARA BERMAIN</h2>
+        }
 
-        <div class="tips">
-            <p><b>← →</b> Gerakkan stickman</p>
-            <p><b>A / D</b> Kontrol alternatif</p>
-            <p><b>SPACE</b> Gunakan boost</p>
-            <p><b>ESC</b> Pause game</p>
-        </div>
+    }
+);
 
-        <p>
-            Hindari tabrakan dan jadilah pemain
-            pertama yang melewati garis finish!
-        </p>
 
-        <button onclick="closePopup('howTo')" class="btn mulai">
-            MENGERTI
-        </button>
+document.addEventListener(
+    "keyup",
+    function(e){
 
-    </div>
+        keys[e.key.toLowerCase()] = false;
 
-</div>
+    }
+);
 
 
-<!-- ================= SETTINGS ================= -->
-<div id="settings" class="popup">
+/* =========================================================
+   START
+========================================================= */
 
-    <div class="popup-box">
+function startGame(){
 
-        <button onclick="closePopup('settings')" class="close">
-            ×
-        </button>
+    running = true;
 
-        <h2>⚙ SETTINGS</h2>
+    paused = false;
 
-        <label>
-            Sound
-            <input type="checkbox" checked>
-        </label>
+    speed = 5;
 
-        <label>
-            Vibration
-            <input type="checkbox" checked>
-        </label>
+    playerX = .5;
 
-        <label>
-            Dark Theme
-            <input type="checkbox" checked disabled>
-        </label>
+    roadOffset = 0;
 
-        <button onclick="closePopup('settings')" class="btn mulai">
-            SIMPAN
-        </button>
+    distance = 0;
 
-    </div>
+    lap = 1;
 
-</div>
+    hp = 100;
 
+    boost = 100;
 
-<!-- ================= PAUSE ================= -->
-<div id="pause" class="popup">
+    rivals[0].distance = 0;
 
-    <div class="popup-box">
+    rivals[1].distance = 0;
 
-        <h2>⏸ GAME PAUSED</h2>
+    hideOverlay();
 
-        <p>Balapan dihentikan sementara.</p>
+    updateHUD();
 
-        <button onclick="resumeGame()" class="btn mulai">
-            ▶ RESUME
-        </button>
+}
 
-        <button onclick="restartGame()" class="btn">
-            ↻ RESTART
-        </button>
 
-        <button onclick="backMenu()" class="btn keluar">
-            EXIT TO MENU
-        </button>
+/* =========================================================
+   PAUSE
+========================================================= */
 
-    </div>
+function pauseGame(){
 
-</div>
+    if(!running)
+        return;
 
+    paused = !paused;
 
-<!-- ================= RESULT ================= -->
-<div id="result" class="popup">
+    if(paused){
 
-    <div class="popup-box result">
+        showOverlay(
+            "⏸️",
+            "PAUSED",
+            "Balapan dihentikan sementara."
+        );
 
-        <div class="trophy">
-            🏆
-        </div>
+    }else{
 
-        <h2 id="resultTitle">
-            YOU WIN!
-        </h2>
+        hideOverlay();
 
-        <p id="resultText">
-            Kamu berhasil menjadi juara!
-        </p>
+    }
 
-        <div class="result-info">
+}
 
-            <div>
-                POSITION
-                <b id="finalPosition">1 / 3</b>
-            </div>
 
-            <div>
-                LAP
-                <b>3 / 3</b>
-            </div>
+/* =========================================================
+   HELP
+========================================================= */
 
-            <div>
-                SCORE
-                <b id="score">1000</b>
-            </div>
+function showHelp(){
 
-        </div>
+    showOverlay(
+        "🎮",
+        "CARA BERMAIN",
+        "Gunakan ← → atau A D untuk bergerak. Tekan SPACE untuk menggunakan BOOST."
+    );
 
-        <button onclick="restartGame()" class="btn mulai">
-            🏁 MAIN LAGI
-        </button>
+}
 
-        <button onclick="backMenu()" class="btn">
-            ⌂ MAIN MENU
-        </button>
 
-    </div>
+/* =========================================================
+   OVERLAY
+========================================================= */
 
-</div>
+function showOverlay(
+    icon,
+    title,
+    text
+){
 
+    document.getElementById(
+        "modalIcon"
+    ).innerText = icon;
 
-<script src="script.js"></script>
+    document.getElementById(
+        "modalTitle"
+    ).innerText = title;
+
+    document.getElementById(
+        "modalText"
+    ).innerText = text;
+
+    document.getElementById(
+        "overlay"
+    ).classList.remove("hidden");
+
+}
+
+
+function hideOverlay(){
+
+    document.getElementById(
+        "overlay"
+    ).classList.add("hidden");
+
+}
+
+
+/* =========================================================
+   DRAW BACKGROUND
+========================================================= */
+
+function drawBackground(){
+
+    const w = canvas.width;
+
+    const h = canvas.height;
+
+
+    /* SKY */
+
+    let gradient =
+        ctx.createLinearGradient(
+            0,
+            0,
+            0,
+            h
+        );
+
+    gradient.addColorStop(
+        0,
+        "#081329"
+    );
+
+    gradient.addColorStop(
+        .5,
+        "#102347"
+    );
+
+    gradient.addColorStop(
+        1,
+        "#05070d"
+    );
+
+    ctx.fillStyle = gradient;
+
+    ctx.fillRect(
+        0,
+        0,
+        w,
+        h
+    );
+
+
+    /* STARS */
+
+    for(
+        let i=0;
+        i<60;
+        i++
+    ){
+
+        let x =
+            (i*97)%w;
+
+        let y =
+            (i*53)%200;
+
+        let size =
+            (i%3)+1;
+
+        ctx.fillStyle =
+            "rgba(255,255,255,.6)";
+
+        ctx.fillRect(
+            x,
+            y,
+            size,
+            size
+        );
+
+    }
+
+
+    /* CITY */
+
+    for(
+        let i=0;
+        i<25;
+        i++
+    ){
+
+        let buildingX =
+            i*(w/25);
+
+        let buildingH =
+            40 + (i%5)*25;
+
+        ctx.fillStyle =
+            "#09101e";
+
+        ctx.fillRect(
+            buildingX,
+            310-buildingH,
+            35,
+            buildingH
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   ROAD
+========================================================= */
+
+function drawRoad(){
+
+    const w = canvas.width;
+
+    const h = canvas.height;
+
+
+    let roadWidth =
+        w*.58;
+
+    let roadLeft =
+        (w-roadWidth)/2;
+
+    let roadRight =
+        roadLeft+roadWidth;
+
+
+    /* GRASS */
+
+    ctx.fillStyle =
+        "#07160f";
+
+    ctx.fillRect(
+        0,
+        250,
+        w,
+        h
+    );
+
+
+    /* ROAD */
+
+    ctx.fillStyle =
+        "#202633";
+
+    ctx.fillRect(
+        roadLeft,
+        250,
+        roadWidth,
+        h
+    );
+
+
+    /* ROAD EDGE */
+
+    ctx.fillStyle =
+        "#00eaff";
+
+    ctx.fillRect(
+        roadLeft,
+        250,
+        5,
+        h
+    );
+
+    ctx.fillRect(
+        roadRight-5,
+        250,
+        5,
+        h
+    );
+
+
+    /* LANE */
+
+    ctx.fillStyle =
+        "rgba(255,255,255,.65)";
+
+
+    let lineHeight = 50;
+
+    let gap = 35;
+
+    for(
+        let y =
+            250-roadOffset%85;
+
+        y<h;
+
+        y+=lineHeight+gap
+    ){
+
+        ctx.fillRect(
+            w/2-3,
+            y,
+            6,
+            lineHeight
+        );
+
+    }
+
+
+    /* ROAD STRIPES */
+
+    for(
+        let y =
+            250-roadOffset%50;
+
+        y<h;
+
+        y+=50
+    ){
+
+        ctx.fillStyle =
+            "#ffffff";
+
+        ctx.fillRect(
+            roadLeft,
+            y,
+            12,
+            22
+        );
+
+        ctx.fillRect(
+            roadRight-12,
+            y,
+            12,
+            22
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   DRAW CAR
+========================================================= */
+
+function drawCar(
+    x,
+    y,
+    color,
+    scale=1,
+    isPlayer=false
+){
+
+    const width =
+        45*scale;
+
+    const height =
+        75*scale;
+
+
+    ctx.save();
+
+    ctx.translate(
+        x,
+        y
+    );
+
+
+    /* GLOW */
+
+    if(isPlayer){
+
+        ctx.shadowBlur = 25;
+
+        ctx.shadowColor =
+            "#00eaff";
+
+    }
+
+
+    /* BODY */
+
+    ctx.fillStyle =
+        color;
+
+    ctx.beginPath();
+
+    ctx.roundRect(
+        -width/2,
+        -height/2,
+        width,
+        height,
+        12
+    );
+
+    ctx.fill();
+
+
+    /* WINDOWS */
+
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle =
+        "#08111f";
+
+    ctx.beginPath();
+
+    ctx.roundRect(
+        -width*.32,
+        -height*.30,
+        width*.64,
+        height*.25,
+        6
+    );
+
+    ctx.fill();
+
+
+    /* FRONT */
+
+    ctx.fillStyle =
+        "#dffcff";
+
+    ctx.fillRect(
+        -width*.28,
+        -height*.42,
+        width*.18,
+        6
+    );
+
+    ctx.fillRect(
+        width*.10,
+        -height*.42,
+        width*.18,
+        6
+    );
+
+
+    /* LIGHTS */
+
+    ctx.fillStyle =
+        "#ff1744";
+
+    ctx.fillRect(
+        -width*.30,
+        height*.34,
+        width*.18,
+        6
+    );
+
+    ctx.fillRect(
+        width*.12,
+        height*.34,
+        width*.18,
+        6
+    );
+
+
+    /* WHEELS */
+
+    ctx.fillStyle =
+        "#050609";
+
+    ctx.fillRect(
+        -width*.63,
+        -height*.28,
+        width*.25,
+        height*.22
+    );
+
+    ctx.fillRect(
+        width*.38,
+        -height*.28,
+        width*.25,
+        height*.22
+    );
+
+    ctx.fillRect(
+        -width*.63,
+        height*.10,
+        width*.25,
+        height*.22
+    );
+
+    ctx.fillRect(
+        width*.38,
+        height*.10,
+        width*.25,
+        height*.22
+    );
+
+
+    ctx.restore();
+
+}
+
+
+/* =========================================================
+   GAME UPDATE
+========================================================= */
+
+function update(dt){
+
+    if(!running || paused)
+        return;
+
+
+    /* MOVEMENT */
+
+    if(
+        keys["arrowleft"] ||
+        keys["a"]
+    ){
+
+        playerX -=
+            dt*.55;
+
+    }
+
+
+    if(
+        keys["arrowright"] ||
+        keys["d"]
+    ){
+
+        playerX +=
+            dt*.55;
+
+    }
+
+
+    playerX =
+        Math.max(
+            .32,
+            Math.min(
+                .68,
+                playerX
+            )
+        );
+
+
+    /* BOOST */
+
+    let boosting =
+        keys[" "] ||
+        keys["space"];
+
+
+    if(
+        boosting &&
+        boost>0
+    ){
+
+        speed +=
+            dt*10;
+
+        boost -=
+            dt*25;
+
+    }else{
+
+        speed +=
+            dt*3;
+
+        boost +=
+            dt*8;
+
+    }
+
+
+    boost =
+        Math.max(
+            0,
+            Math.min(
+                100,
+                boost
+            )
+        );
+
+
+    speed =
+        Math.max(
+            0,
+            Math.min(
+                maxSpeed,
+                speed
+            )
+        );
+
+
+    /* ROAD */
+
+    roadOffset +=
+        speed*dt*60;
+
+
+    /* DISTANCE */
+
+    distance +=
+        speed*dt;
+
+
+    /* LAP */
+
+    if(
+        distance>100
+    ){
+
+        distance = 0;
+
+        lap++;
+
+        if(lap>3){
+
+            finishGame();
+
+            return;
+
+        }
+
+    }
+
+
+    /* RIVALS */
+
+    rivals.forEach(
+        rival => {
+
+            rival.distance +=
+                rival.speed*dt;
+
+            if(
+                rival.distance>100
+            ){
+
+                rival.distance=0;
+
+            }
+
+        }
+    );
+
+
+    /* COLLISION */
+
+    rivals.forEach(
+        rival => {
+
+            let rivalY =
+                350 +
+                ((rival.distance*4)%220);
+
+            let playerY =
+                canvas.height-120;
+
+
+            if(
+                Math.abs(
+                    playerX*canvas.width -
+                    rival.x*canvas.width
+                ) < 45
+                &&
+                Math.abs(
+                    playerY-rivalY
+                ) < 50
+            ){
+
+                hp -=
+                    dt*30;
+
+                speed *=
+                    .96;
+
+            }
+
+        }
+    );
+
+
+    if(hp<=0){
+
+        gameOver();
+
+    }
+
+
+    updateHUD();
+
+}
+
+
+/* =========================================================
+   DRAW GAME
+========================================================= */
+
+function draw(){
+
+    drawBackground();
+
+    drawRoad();
+
+
+    const w =
+        canvas.width;
+
+    const h =
+        canvas.height;
+
+
+    /* RIVALS */
+
+    rivals.forEach(
+        rival => {
+
+            let y =
+                350 +
+                ((rival.distance*4)%220);
+
+            drawCar(
+                rival.x*w,
+                y,
+                rival.color,
+                .85
+            );
+
+        }
+    );
+
+
+    /* PLAYER */
+
+    drawCar(
+        playerX*w,
+        h-120,
+        "#00eaff",
+        1,
+        true
+    );
+
+
+    /* BOOST FLAME */
+
+    if(
+        (
+            keys[" "] ||
+            keys["space"]
+        )
+        &&
+        boost>0
+    ){
+
+        ctx.fillStyle =
+            "#ff9d00";
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            playerX*w-10,
+            h-75
+        );
+
+        ctx.lineTo(
+            playerX*w,
+            h-45
+        );
+
+        ctx.lineTo(
+            playerX*w+10,
+            h-75
+        );
+
+        ctx.fill();
+
+    }
+
+}
+
+
+/* =========================================================
+   HUD
+========================================================= */
+
+function updateHUD(){
+
+    document.getElementById(
+        "speed"
+    ).innerText =
+        Math.floor(
+            speed*18
+        );
+
+
+    document.getElementById(
+        "lap"
+    ).innerText =
+        Math.min(
+            lap,
+            3
+        );
+
+
+    document.getElementById(
+        "hp"
+    ).style.width =
+        hp+"%";
+
+
+    document.getElementById(
+        "boost"
+    ).style.width =
+        boost+"%";
+
+
+    /* POSITION */
+
+    let position = 1;
+
+    rivals.forEach(
+        rival => {
+
+            if(
+                rival.distance >
+                distance
+            ){
+
+                position++;
+
+            }
+
+        }
+    );
+
+
+    position =
+        Math.min(
+            position,
+            3
+        );
+
+
+    document.getElementById(
+        "position"
+    ).innerText =
+        position+" / 3";
+
+
+    document.getElementById(
+        "youPos"
+    ).innerText =
+        "#"+position;
+
+
+    document.getElementById(
+        "rival1Pos"
+    ).innerText =
+        "#"+(
+            position===2 ? 1 : 2
+        );
+
+
+    document.getElementById(
+        "rival2Pos"
+    ).innerText =
+        "#3";
+
+}
+
+
+/* =========================================================
+   GAME OVER
+========================================================= */
+
+function gameOver(){
+
+    running=false;
+
+    showOverlay(
+        "💥",
+        "GAME OVER",
+        "Mobilmu mengalami kerusakan. Coba lagi dan kalahkan semua rival!"
+    );
+
+}
+
+
+/* =========================================================
+   FINISH
+========================================================= */
+
+function finishGame(){
+
+    running=false;
+
+    showOverlay(
+        "🏆",
+        "YOU WIN!",
+        "Selamat! Kamu berhasil menyelesaikan 3 lap dan menjadi juara Grand Prix!"
+    );
+
+}
+
+
+/* =========================================================
+   GAME LOOP
+========================================================= */
+
+function gameLoop(time){
+
+    let dt =
+        (time-lastTime)/1000;
+
+    lastTime =
+        time;
+
+
+    if(dt>.1)
+        dt=.1;
+
+
+    update(dt);
+
+    draw();
+
+
+    requestAnimationFrame(
+        gameLoop
+    );
+
+}
+
+
+requestAnimationFrame(
+    gameLoop
+);
+
+</script>
 
 </body>
 </html>
