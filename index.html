@@ -3,216 +3,317 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balapan Stickman HTML5</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #1e1e2f;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-
-        h1 {
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        .game-container {
-            background-color: #2b2b40;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-            text-align: center;
-        }
-
-        canvas {
-            background-color: #3a3a55;
-            border-radius: 8px;
-            border: 2px solid #555577;
-            display: block;
-            margin: 0 auto;
-        }
-
-        .controls {
-            margin-top: 20px;
-        }
-
-        button {
-            background-color: #ff4757;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 10px rgba(255, 71, 87, 0.3);
-        }
-
-        button:hover {
-            background-color: #ff6b81;
-            transform: translateY(-2px);
-        }
-
-        button:active {
-            transform: translateY(0);
-        }
-
-        #result {
-            margin-top: 15px;
-            font-size: 18px;
-            font-weight: bold;
-            height: 25px;
-            color: #2ed573;
-        }
-    </style>
+    <title>Grand Prix Stickman</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <div class="game-container">
-        <h1>🏁 Grand Prix Stickman 🏁</h1>
-        <canvas id="raceCanvas" width="700" height="300"></canvas>
-        
-        <div class="controls">
-            <button id="startBtn" onclick="startRace()">Mulai Balapan!</button>
+<!-- ================= MENU UTAMA ================= -->
+<div id="menu" class="page">
+
+    <div class="menu-box">
+
+        <div class="flag">🏁</div>
+
+        <h1>GRAND PRIX <span>STICKMAN</span></h1>
+
+        <p class="subtitle">
+            Race Fast • Dodge Rivals • Become Champion
+        </p>
+
+        <button onclick="startGame()" class="btn mulai">
+            🏁 MULAI BALAPAN
+        </button>
+
+        <button onclick="showHowTo()" class="btn">
+            🎮 CARA BERMAIN
+        </button>
+
+        <button onclick="showSettings()" class="btn">
+            ⚙ SETTINGS
+        </button>
+
+        <button onclick="quitGame()" class="btn keluar">
+            ✕ EXIT / QUIT
+        </button>
+
+        <div class="footer">
+            GRAND PRIX STICKMAN
+            <span>v1.0</span>
         </div>
-        
-        <div id="result"></div>
+
     </div>
 
-    <script>
-        const canvas = document.getElementById('raceCanvas');
-        const ctx = canvas.getContext('2d');
-        const resultDiv = document.getElementById('result');
-        const startBtn = document.getElementById('startBtn');
+</div>
 
-        let isRacing = false;
-        let animationId;
 
-        // Data Pelari Stickman
-        const runners = [
-            { id: 1, name: "Stick Merah", color: "#ff4757", x: 50, y: 70, speed: 0, frame: 0 },
-            { id: 2, name: "Stick Biru", color: "#1e90ff", x: 50, y: 150, speed: 0, frame: 0 },
-            { id: 3, name: "Stick Hijau", color: "#2ed573", x: 50, y: 230, speed: 0, frame: 0 }
-        ];
+<!-- ================= GAME ================= -->
+<div id="game" class="game-page">
 
-        const finishLine = 630;
+    <!-- HUD -->
+    <div class="hud">
 
-        // Gambar Lintasan
-        function drawTrack() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        <div class="hud-item">
+            <small>POSITION</small>
+            <b id="position">1 / 3</b>
+        </div>
 
-            // Garis Lintasan Pembatas
-            ctx.strokeStyle = "#555577";
-            ctx.lineWidth = 2;
-            for (let i = 1; i <= 2; i++) {
-                ctx.beginPath();
-                ctx.moveTo(0, i * 100);
-                ctx.lineTo(canvas.width, i * 100);
-                ctx.stroke();
-            }
+        <div class="hud-item">
+            <small>LAP</small>
+            <b><span id="lap">1</span> / 3</b>
+        </div>
 
-            // Garis Finish (Papan Catur)
-            const tileSize = 10;
-            for (let y = 0; y < canvas.height; y += tileSize) {
-                for (let x = finishLine; x < finishLine + 20; x += tileSize) {
-                    ctx.fillStyle = ((x + y) / tileSize) % 2 === 0 ? "#ffffff" : "#000000";
-                    ctx.fillRect(x, y, tileSize, tileSize);
-                }
-            }
-        }
+        <div class="hud-item hp">
+            <small>HP</small>
+            <div class="bar">
+                <div id="hpBar"></div>
+            </div>
+        </div>
 
-        // Gambar Stickman dengan Animasi Berlari
-        function drawStickman(runner) {
-            const { x, y, color, frame } = runner;
+        <div class="hud-item">
+            <small>SPEED</small>
+            <b><span id="speed">0</span> KM/H</b>
+        </div>
 
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 3;
-            ctx.beginPath();
+        <button onclick="pauseGame()" class="pause">
+            Ⅱ
+        </button>
 
-            // Kepala
-            ctx.arc(x, y - 20, 8, 0, Math.PI * 2);
+    </div>
 
-            // Badan
-            ctx.moveTo(x, y - 12);
-            ctx.lineTo(x, y + 10);
 
-            // Animasi Kaki & Tangan Berdasarkan Frame
-            const legAngle = Math.sin(frame) * 12;
-            const armAngle = Math.cos(frame) * 10;
+    <!-- ARENA -->
+    <div class="arena">
 
-            // Tangan
-            ctx.moveTo(x, y - 5);
-            ctx.lineTo(x - armAngle, y + 5);
-            ctx.moveTo(x, y - 5);
-            ctx.lineTo(x + armAngle, y + 5);
+        <div class="lane lane1"></div>
+        <div class="lane lane2"></div>
 
-            // Kaki
-            ctx.moveTo(x, y + 10);
-            ctx.lineTo(x - legAngle, y + 25);
-            ctx.moveTo(x, y + 10);
-            ctx.lineTo(x + legAngle, y + 25);
+        <!-- GARIS FINISH -->
+        <div class="finish"></div>
 
-            ctx.stroke();
-        }
+        <!-- STICKMAN PLAYER -->
+        <div id="player" class="stickman player">
 
-        // Update Pergerakan Balapan
-        function update() {
-            drawTrack();
-            let winner = null;
+            <div class="head"></div>
+            <div class="body"></div>
 
-            runners.forEach(runner => {
-                if (isRacing) {
-                    // Kecepatan acak tiap frame agar balapan dinamis
-                    runner.speed = Math.random() * 2 + 1;
-                    runner.x += runner.speed;
-                    runner.frame += 0.2; // Kecepatan gerakan kaki
+            <div class="arm left"></div>
+            <div class="arm right"></div>
 
-                    // Cek Pemenang
-                    if (runner.x >= finishLine && !winner) {
-                        winner = runner;
-                    }
-                }
+            <div class="leg left-leg"></div>
+            <div class="leg right-leg"></div>
 
-                drawStickman(runner);
-            });
+        </div>
 
-            if (winner) {
-                isRacing = false;
-                resultDiv.innerHTML = `🏆 Selamat! **${winner.name}** Menang! 🎉`;
-                startBtn.disabled = false;
-                cancelAnimationFrame(animationId);
-                return;
-            }
 
-            if (isRacing) {
-                animationId = requestAnimationFrame(update);
-            }
-        }
+        <!-- STICKMAN MERAH -->
+        <div class="stickman red">
 
-        // Jalankan Balapan
-        function startRace() {
-            // Reset Posisi
-            runners.forEach(runner => {
-                runner.x = 50;
-                runner.frame = 0;
-            });
+            <div class="head"></div>
+            <div class="body"></div>
 
-            resultDiv.innerHTML = "Balapan Sedang Berlangsung...";
-            startBtn.disabled = true;
-            isRacing = true;
-            update();
-        }
+            <div class="arm left"></div>
+            <div class="arm right"></div>
 
-        // Gambar Tampilan Awal
-        drawTrack();
-        runners.forEach(drawStickman);
-    </script>
+            <div class="leg left-leg"></div>
+            <div class="leg right-leg"></div>
+
+        </div>
+
+
+        <!-- STICKMAN HIJAU -->
+        <div class="stickman green">
+
+            <div class="head"></div>
+            <div class="body"></div>
+
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+
+            <div class="leg left-leg"></div>
+            <div class="leg right-leg"></div>
+
+        </div>
+
+        <div id="message" class="message">
+            READY?
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM HUD -->
+    <div class="bottom">
+
+        <div>
+            <b>CONTROL</b>
+            <p>← → / A D</p>
+        </div>
+
+        <div class="objective">
+            <b>OBJECTIVE</b>
+            <p>Finish 3 laps before your rivals!</p>
+        </div>
+
+        <div class="boost">
+            <b>BOOST</b>
+
+            <div class="boost-bar">
+                <div id="boostBar"></div>
+            </div>
+
+            <small>SPACE</small>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= HOW TO ================= -->
+<div id="howTo" class="popup">
+
+    <div class="popup-box">
+
+        <button onclick="closePopup('howTo')" class="close">
+            ×
+        </button>
+
+        <h2>🎮 CARA BERMAIN</h2>
+
+        <div class="tips">
+            <p><b>← →</b> Gerakkan stickman</p>
+            <p><b>A / D</b> Kontrol alternatif</p>
+            <p><b>SPACE</b> Gunakan boost</p>
+            <p><b>ESC</b> Pause game</p>
+        </div>
+
+        <p>
+            Hindari tabrakan dan jadilah pemain
+            pertama yang melewati garis finish!
+        </p>
+
+        <button onclick="closePopup('howTo')" class="btn mulai">
+            MENGERTI
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= SETTINGS ================= -->
+<div id="settings" class="popup">
+
+    <div class="popup-box">
+
+        <button onclick="closePopup('settings')" class="close">
+            ×
+        </button>
+
+        <h2>⚙ SETTINGS</h2>
+
+        <label>
+            Sound
+            <input type="checkbox" checked>
+        </label>
+
+        <label>
+            Vibration
+            <input type="checkbox" checked>
+        </label>
+
+        <label>
+            Dark Theme
+            <input type="checkbox" checked disabled>
+        </label>
+
+        <button onclick="closePopup('settings')" class="btn mulai">
+            SIMPAN
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= PAUSE ================= -->
+<div id="pause" class="popup">
+
+    <div class="popup-box">
+
+        <h2>⏸ GAME PAUSED</h2>
+
+        <p>Balapan dihentikan sementara.</p>
+
+        <button onclick="resumeGame()" class="btn mulai">
+            ▶ RESUME
+        </button>
+
+        <button onclick="restartGame()" class="btn">
+            ↻ RESTART
+        </button>
+
+        <button onclick="backMenu()" class="btn keluar">
+            EXIT TO MENU
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= RESULT ================= -->
+<div id="result" class="popup">
+
+    <div class="popup-box result">
+
+        <div class="trophy">
+            🏆
+        </div>
+
+        <h2 id="resultTitle">
+            YOU WIN!
+        </h2>
+
+        <p id="resultText">
+            Kamu berhasil menjadi juara!
+        </p>
+
+        <div class="result-info">
+
+            <div>
+                POSITION
+                <b id="finalPosition">1 / 3</b>
+            </div>
+
+            <div>
+                LAP
+                <b>3 / 3</b>
+            </div>
+
+            <div>
+                SCORE
+                <b id="score">1000</b>
+            </div>
+
+        </div>
+
+        <button onclick="restartGame()" class="btn mulai">
+            🏁 MAIN LAGI
+        </button>
+
+        <button onclick="backMenu()" class="btn">
+            ⌂ MAIN MENU
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
 </body>
 </html>
