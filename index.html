@@ -7,824 +7,505 @@
 <title>Grand Prix Stickman</title>
 
 <style>
-
-/* =========================
-   RESET
-========================= */
-
 *{
+    box-sizing:border-box;
     margin:0;
     padding:0;
-    box-sizing:border-box;
 }
 
 body{
-    font-family:Arial, Helvetica, sans-serif;
-    min-height:100vh;
+    font-family:Arial,sans-serif;
     color:white;
-
     background:
-        radial-gradient(circle at 20% 10%,#17275c 0%,transparent 35%),
-        radial-gradient(circle at 80% 20%,#4b155f 0%,transparent 30%),
-        linear-gradient(135deg,#050713,#090d1d,#03050c);
-
-    overflow-x:hidden;
+        radial-gradient(circle at 20% 0%,#162d63,transparent 35%),
+        radial-gradient(circle at 90% 20%,#47145d,transparent 30%),
+        #050814;
+    min-height:100vh;
 }
 
-
-/* =========================
-   HEADER
-========================= */
+/* HEADER */
 
 header{
-    height:75px;
-
+    height:70px;
     display:flex;
-    align-items:center;
     justify-content:space-between;
-
-    padding:0 35px;
-
-    background:rgba(5,8,20,.8);
-
-    border-bottom:1px solid rgba(255,255,255,.1);
-
-    backdrop-filter:blur(15px);
-
-    position:relative;
-    z-index:20;
+    align-items:center;
+    padding:0 25px;
+    background:rgba(5,8,20,.9);
+    border-bottom:1px solid #26304a;
 }
 
 .logo{
-    display:flex;
-    align-items:center;
-    gap:12px;
-
-    font-size:22px;
+    font-size:21px;
     font-weight:900;
-    letter-spacing:1px;
 }
 
 .logo span{
     color:#00eaff;
 }
 
-.logoIcon{
-    width:42px;
-    height:42px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border-radius:12px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #00eaff,
-            #0066ff
-        );
-
-    box-shadow:
-        0 0 25px rgba(0,234,255,.5);
-}
-
-nav{
-    display:flex;
-    gap:8px;
-}
-
 nav button{
-    border:1px solid rgba(255,255,255,.12);
-
+    background:#111a2d;
     color:white;
-
-    background:rgba(255,255,255,.06);
-
-    padding:10px 16px;
-
-    border-radius:10px;
-
+    border:1px solid #35415e;
+    padding:10px 15px;
+    border-radius:9px;
     cursor:pointer;
-
-    transition:.25s;
+    margin-left:5px;
 }
 
 nav button:hover{
-    background:#00a8c7;
-
-    transform:translateY(-2px);
-
-    box-shadow:
-        0 0 20px rgba(0,234,255,.25);
+    background:#00a9d0;
 }
 
-
-/* =========================
-   TITLE
-========================= */
+/* TITLE */
 
 .hero{
     text-align:center;
-
-    padding:35px 15px 25px;
+    padding:25px 10px;
 }
 
 .hero h1{
-    font-size:clamp(38px,6vw,72px);
-
+    font-size:clamp(35px,6vw,65px);
     font-weight:1000;
+    letter-spacing:3px;
 
-    letter-spacing:4px;
-
-    background:
-        linear-gradient(
-            90deg,
-            #ffffff,
-            #00eaff,
-            #b000ff,
-            #ff39c9,
-            #ffffff
-        );
+    background:linear-gradient(
+        90deg,
+        white,
+        #00eaff,
+        #a849ff,
+        #ff3b9d,
+        white
+    );
 
     background-size:300%;
 
     -webkit-background-clip:text;
-
     color:transparent;
 
-    animation:
-        titleAnimation 5s linear infinite;
-
-    text-shadow:
-        0 0 30px rgba(0,234,255,.15);
+    animation:title 5s linear infinite;
 }
 
-@keyframes titleAnimation{
-
-    0%{
+@keyframes title{
+    from{
         background-position:0%;
     }
 
-    100%{
+    to{
         background-position:300%;
     }
-
 }
 
-.subtitle{
-    margin-top:10px;
-
-    color:#8995b3;
-
-    font-size:15px;
+.hero p{
+    margin-top:8px;
+    color:#8895b1;
 }
 
-
-/* =========================
-   GAME
-========================= */
+/* MAIN */
 
 .container{
-    width:min(1200px,94%);
-
+    width:min(1150px,95%);
     margin:auto;
 }
 
 .game{
     display:grid;
-
-    grid-template-columns:
-        1fr 280px;
-
-    gap:16px;
+    grid-template-columns:minmax(0,1fr) 260px;
+    gap:15px;
 }
 
+/* GAME */
 
-/* =========================
-   CANVAS
-========================= */
-
-.gameArea{
+.gameBox{
     position:relative;
-
-    height:620px;
-
+    height:600px;
+    border-radius:22px;
     overflow:hidden;
-
-    border-radius:25px;
-
-    border:1px solid rgba(255,255,255,.13);
-
-    background:#080c18;
-
-    box-shadow:
-        0 30px 80px rgba(0,0,0,.55),
-        0 0 60px rgba(0,234,255,.06);
+    border:1px solid #26324e;
+    background:#080d19;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
 }
 
 canvas{
+    display:block;
     width:100%;
     height:100%;
-
-    display:block;
 }
 
-
-/* =========================
-   HUD
-========================= */
+/* HUD */
 
 .hud{
     position:absolute;
-
-    top:15px;
-    left:15px;
-    right:15px;
+    top:14px;
+    left:14px;
+    right:14px;
 
     display:flex;
-
     justify-content:space-between;
-
     gap:8px;
 
-    pointer-events:none;
+    z-index:3;
 }
 
 .hudBox{
-    min-width:105px;
-
-    padding:11px 14px;
-
-    border-radius:13px;
-
-    background:
-        rgba(4,8,19,.75);
-
-    border:
-        1px solid rgba(255,255,255,.12);
-
-    backdrop-filter:blur(12px);
+    background:rgba(4,8,20,.8);
+    border:1px solid #29344f;
+    padding:9px 12px;
+    border-radius:12px;
+    backdrop-filter:blur(8px);
 }
 
 .label{
-    color:#77839e;
-
+    color:#75819c;
     font-size:10px;
-
     text-transform:uppercase;
-
-    letter-spacing:1px;
 }
 
 .value{
-    margin-top:3px;
-
-    font-size:21px;
-
+    font-size:20px;
     font-weight:900;
+    margin-top:3px;
 }
 
 .speed{
     color:#00eaff;
-
-    text-shadow:
-        0 0 12px #00eaff;
 }
 
-
-/* =========================
-   HP
-========================= */
-
 .hpBar{
-    width:100px;
-
+    width:90px;
     height:7px;
-
     margin-top:7px;
-
-    background:#282e3d;
-
+    background:#252c3b;
     border-radius:20px;
-
     overflow:hidden;
 }
 
 .hp{
     width:100%;
-
     height:100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            #00ff88,
-            #ffe600,
-            #ff3155
-        );
-
-    transition:.2s;
+    background:linear-gradient(
+        90deg,
+        #00ff88,
+        #ffe600,
+        #ff3155
+    );
 }
 
+/* NITRO */
 
-/* =========================
-   BOOST
-========================= */
-
-.boost{
+.nitro{
     position:absolute;
-
-    bottom:20px;
-    left:20px;
+    bottom:18px;
+    left:18px;
 
     width:190px;
+    padding:11px;
 
-    padding:12px;
+    border-radius:13px;
 
-    border-radius:14px;
+    background:rgba(5,8,20,.85);
+    border:1px solid #28334d;
 
-    background:
-        rgba(5,8,18,.82);
-
-    border:
-        1px solid rgba(255,255,255,.12);
-
-    backdrop-filter:blur(12px);
+    z-index:3;
 }
 
-.boostTop{
+.nitroTop{
     display:flex;
-
     justify-content:space-between;
-
-    color:#aab4cc;
-
     font-size:11px;
-
+    color:#a9b4ca;
     margin-bottom:7px;
 }
 
-.boostBar{
+.nitroBar{
     height:9px;
-
+    background:#252c3d;
     border-radius:20px;
-
     overflow:hidden;
-
-    background:#242a3a;
 }
 
-.boostFill{
-    width:100%;
-
+.nitroFill{
     height:100%;
-
-    background:
-        linear-gradient(
-            90deg,
-            #00eaff,
-            #0077ff,
-            #b000ff
-        );
-
-    box-shadow:
-        0 0 15px #00eaff;
+    width:100%;
+    background:linear-gradient(
+        90deg,
+        #00eaff,
+        #006cff,
+        #9c25ff
+    );
 }
 
+/* START SCREEN */
 
-/* =========================
-   SIDE
-========================= */
+.screen{
+    position:absolute;
+    inset:0;
+    z-index:10;
 
-.side{
-    padding:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:rgba(2,5,14,.72);
+    backdrop-filter:blur(7px);
+}
+
+.screen.hide{
+    display:none;
+}
+
+.panel{
+    width:min(430px,90%);
+    padding:30px;
+    text-align:center;
 
     border-radius:22px;
 
     background:
-        rgba(7,11,25,.78);
+        linear-gradient(
+            145deg,
+            #151e38,
+            #080c18
+        );
 
-    border:
-        1px solid rgba(255,255,255,.1);
-
-    backdrop-filter:blur(15px);
-
-    box-shadow:
-        0 20px 50px rgba(0,0,0,.3);
+    border:1px solid #35415e;
+    box-shadow:0 25px 70px #000;
 }
 
-.sectionTitle{
-    color:#77839e;
+.panelIcon{
+    font-size:55px;
+    margin-bottom:10px;
+}
 
-    font-size:12px;
+.panel h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
 
+.panel p{
+    color:#929eb7;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.start{
+    width:100%;
+    padding:14px;
+
+    border:none;
+    border-radius:11px;
+
+    background:linear-gradient(
+        135deg,
+        #00b7d9,
+        #006cff,
+        #922cff
+    );
+
+    color:white;
     font-weight:900;
+    font-size:15px;
 
+    cursor:pointer;
+}
+
+.start:hover{
+    transform:translateY(-2px);
+}
+
+/* COUNTDOWN */
+
+.countdown{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:100px;
+    font-weight:1000;
+
+    color:#00eaff;
+
+    text-shadow:
+        0 0 20px #00eaff,
+        0 0 60px #006cff;
+
+    z-index:8;
+    pointer-events:none;
+}
+
+.countdown.hide{
+    display:none;
+}
+
+/* SIDE */
+
+.side{
+    background:rgba(8,13,27,.9);
+    border:1px solid #26324d;
+    border-radius:20px;
+    padding:18px;
+}
+
+.title{
+    font-size:12px;
+    color:#8290ad;
+    font-weight:bold;
     letter-spacing:1px;
-
     margin-bottom:12px;
 }
 
-
-/* =========================
-   RACERS
-========================= */
-
 .racer{
     display:flex;
-
     align-items:center;
+    gap:9px;
 
-    gap:10px;
-
-    padding:12px;
-
+    padding:11px;
     margin-bottom:8px;
 
-    border-radius:12px;
+    border-radius:11px;
 
-    background:
-        rgba(255,255,255,.045);
-
-    border:
-        1px solid rgba(255,255,255,.05);
-
-    transition:.2s;
+    background:#10172a;
+    border:1px solid #1d2942;
 }
 
-.racer.active{
-    border-color:
-        rgba(0,234,255,.4);
-
-    box-shadow:
-        0 0 20px rgba(0,234,255,.08);
+.racer.you{
+    border-color:#00eaff;
+    box-shadow:0 0 20px rgba(0,234,255,.1);
 }
 
-.racerIcon{
-    width:38px;
+.icon{
+    width:36px;
+    height:36px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:9px;
+    background:#182139;
+}
+
+.name{
+    font-size:13px;
+    font-weight:bold;
+}
+
+.small{
+    color:#66738f;
+    font-size:10px;
+}
+
+.pos{
+    margin-left:auto;
+    font-weight:bold;
+    color:#8c99b3;
+}
+
+/* CONTROLS */
+
+.controls{
+    margin-top:20px;
+}
+
+.keys{
+    display:flex;
+    justify-content:center;
+    gap:7px;
+    margin-bottom:7px;
+}
+
+.key{
+    width:42px;
     height:38px;
 
     display:flex;
     align-items:center;
     justify-content:center;
 
-    border-radius:10px;
-
-    background:#131a2c;
-
-    font-size:20px;
-}
-
-.racerName{
-    font-size:13px;
-
-    font-weight:900;
-}
-
-.racerSmall{
-    font-size:10px;
-
-    color:#69758f;
-}
-
-.position{
-    margin-left:auto;
-
-    color:#8995b3;
-
-    font-weight:bold;
-}
-
-
-/* =========================
-   CONTROLS
-========================= */
-
-.controls{
-    margin-top:22px;
-}
-
-.keys{
-    display:flex;
-
-    justify-content:center;
-
-    gap:6px;
-
-    margin-bottom:7px;
-}
-
-.key{
-    width:40px;
-    height:36px;
-
-    display:flex;
-
-    justify-content:center;
-    align-items:center;
-
     border-radius:8px;
 
-    background:#141b2c;
+    background:#141d32;
+    border:1px solid #34405d;
 
-    border:
-        1px solid #303951;
-
-    box-shadow:
-        0 4px 0 #070a12;
-
-    font-size:12px;
+    box-shadow:0 4px #070a12;
 
     font-weight:bold;
 }
 
 .space{
-    width:130px;
+    width:140px;
 }
 
-
-/* =========================
-   INFO
-========================= */
+/* INFO */
 
 .info{
     margin-top:18px;
+    padding:12px;
 
-    padding:13px;
+    background:#071728;
 
-    border-radius:12px;
+    border:1px solid #123653;
+    border-radius:11px;
 
-    background:
-        rgba(0,234,255,.035);
-
-    border:
-        1px solid rgba(0,234,255,.1);
-
-    color:#8490aa;
+    color:#8b98b3;
 
     font-size:11px;
-
     line-height:1.7;
 }
 
-
-/* =========================
-   START BUTTON
-========================= */
-
-.startButton{
-    width:100%;
-
-    margin-top:18px;
-
-    padding:14px;
-
-    border:none;
-
-    border-radius:12px;
-
-    color:white;
-
-    font-size:14px;
-
-    font-weight:900;
-
-    cursor:pointer;
-
-    background:
-        linear-gradient(
-            135deg,
-            #00a8c7,
-            #0066ff,
-            #8b25e8
-        );
-
-    box-shadow:
-        0 8px 25px rgba(0,110,255,.25);
-
-    transition:.25s;
-}
-
-.startButton:hover{
-    transform:translateY(-3px);
-
-    box-shadow:
-        0 12px 35px rgba(0,200,255,.3);
-}
-
-
-/* =========================
-   OVERLAY
-========================= */
-
-.overlay{
-    position:absolute;
-
-    inset:0;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    background:
-        rgba(2,4,12,.72);
-
-    backdrop-filter:blur(8px);
-
-    z-index:10;
-}
-
-.overlay.hidden{
-    display:none;
-}
-
-.modal{
-    width:min(480px,90%);
-
-    padding:35px;
-
-    text-align:center;
-
-    border-radius:25px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(21,29,54,.96),
-            rgba(6,9,19,.97)
-        );
-
-    border:
-        1px solid rgba(255,255,255,.14);
-
-    box-shadow:
-        0 30px 80px rgba(0,0,0,.7);
-}
-
-.modalIcon{
-    font-size:55px;
-
-    margin-bottom:10px;
-}
-
-.modal h2{
-    font-size:35px;
-
-    margin-bottom:10px;
-}
-
-.modal p{
-    color:#929db5;
-
-    font-size:14px;
-
-    line-height:1.6;
-}
-
-
-/* =========================
-   PODIUM
-========================= */
+/* PODIUM */
 
 .podium{
     display:flex;
-
     justify-content:center;
-
     align-items:flex-end;
-
-    gap:12px;
-
-    margin:25px 0;
+    gap:9px;
+    margin:20px 0;
 }
 
-.place{
-    width:105px;
-
-    border-radius:14px 14px 5px 5px;
+.podiumItem{
+    width:90px;
+    border-radius:10px 10px 4px 4px;
 
     display:flex;
-
     flex-direction:column;
-
     align-items:center;
-
     justify-content:flex-end;
 
-    padding:12px;
+    padding:10px;
 
-    font-weight:900;
+    font-weight:bold;
 }
 
-.place1{
-    height:145px;
-
-    background:
-        linear-gradient(
-            #ffd84d,
-            #9b6810
-        );
-
-    box-shadow:
-        0 0 30px rgba(255,210,50,.3);
+.first{
+    height:135px;
+    background:linear-gradient(#ffd84a,#9d6d0d);
 }
 
-.place2{
-    height:110px;
-
-    background:
-        linear-gradient(
-            #e4e8f0,
-            #687083
-        );
+.second{
+    height:105px;
+    background:linear-gradient(#e8edf5,#687386);
 }
 
-.place3{
-    height:90px;
-
-    background:
-        linear-gradient(
-            #e89455,
-            #713b20
-        );
+.third{
+    height:85px;
+    background:linear-gradient(#e88d50,#6c351c);
 }
 
 .medal{
-    font-size:30px;
-
-    margin-bottom:8px;
+    font-size:27px;
 }
 
-.placeName{
-    font-size:12px;
-
-    color:#fff;
-}
-
-.placeNumber{
-    font-size:24px;
-
+.podiumName{
+    font-size:11px;
     margin-top:5px;
 }
 
-
-/* =========================
-   COUNTDOWN
-========================= */
-
-.countdown{
-    position:absolute;
-
-    inset:0;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:110px;
-
-    font-weight:1000;
-
-    color:#00eaff;
-
-    text-shadow:
-        0 0 25px #00eaff,
-        0 0 60px #0066ff;
-
-    pointer-events:none;
-
-    z-index:7;
-}
-
-.countdown.hidden{
-    display:none;
-}
-
-
-/* =========================
-   FOOTER
-========================= */
-
-footer{
-    text-align:center;
-
-    padding:28px;
-
-    color:#59647c;
-
-    font-size:11px;
-}
-
-
-/* =========================
-   RESPONSIVE
-========================= */
+/* MOBILE */
 
 @media(max-width:850px){
 
@@ -832,100 +513,64 @@ footer{
         grid-template-columns:1fr;
     }
 
-    .gameArea{
+    .gameBox{
         height:520px;
     }
 
     nav{
         display:none;
     }
-
 }
 
-@media(max-width:550px){
+@media(max-width:500px){
 
-    header{
-        padding:0 15px;
-    }
-
-    .hero h1{
-        font-size:35px;
-    }
-
-    .gameArea{
-        height:450px;
+    .gameBox{
+        height:440px;
     }
 
     .hudBox{
-        min-width:70px;
-        padding:8px;
+        padding:7px;
     }
 
     .value{
         font-size:15px;
     }
 
-    .hudBox:nth-child(4){
+    .hudBox:last-child{
         display:none;
     }
 
+    .hero h1{
+        font-size:34px;
+    }
 }
 
 </style>
 </head>
 
-
 <body>
-
-
-<!-- =========================
-     HEADER
-========================= -->
 
 <header>
 
     <div class="logo">
-
-        <div class="logoIcon">
-            🏁
-        </div>
-
-        GRAND PRIX
+        🏁 GRAND PRIX
         <span>STICKMAN</span>
-
     </div>
 
-
     <nav>
-
-        <button onclick="startGame()">
-            🏁 PLAY
-        </button>
-
-        <button onclick="showHelp()">
-            🎮 HOW TO PLAY
-        </button>
-
-        <button onclick="pauseGame()">
-            ⏸ PAUSE
-        </button>
-
+        <button onclick="startGame()">🏁 PLAY</button>
+        <button onclick="pauseGame()">⏸ PAUSE</button>
+        <button onclick="help()">🎮 HOW TO PLAY</button>
     </nav>
 
 </header>
 
 
-<!-- =========================
-     TITLE
-========================= -->
-
 <section class="hero">
 
-    <h1>
-        GRAND PRIX STICKMAN
-    </h1>
+    <h1>GRAND PRIX STICKMAN</h1>
 
-    <p class="subtitle">
+    <p>
         RACE FAST • DODGE RIVALS • BECOME CHAMPION
     </p>
 
@@ -936,14 +581,11 @@ footer{
 
 <div class="game">
 
+<!-- GAME -->
 
-<!-- =========================
-     GAME AREA
-========================= -->
+<div class="gameBox">
 
-<div class="gameArea">
-
-    <canvas id="canvas"></canvas>
+    <canvas id="game"></canvas>
 
 
     <!-- HUD -->
@@ -951,101 +593,49 @@ footer{
     <div class="hud">
 
         <div class="hudBox">
-
-            <div class="label">
-                Position
-            </div>
-
-            <div
-                class="value"
-                id="position"
-            >
-                1 / 3
-            </div>
-
+            <div class="label">Position</div>
+            <div class="value" id="position">1 / 3</div>
         </div>
 
-
         <div class="hudBox">
-
-            <div class="label">
-                Lap
-            </div>
-
+            <div class="label">Lap</div>
             <div class="value">
-
-                <span id="lap">
-                    1
-                </span>
-                / 3
-
+                <span id="lap">1</span> / 3
             </div>
-
         </div>
 
-
         <div class="hudBox">
-
-            <div class="label">
-                Speed
-            </div>
-
+            <div class="label">Speed</div>
             <div class="value speed">
-
-                <span id="speed">
-                    0
-                </span>
-
+                <span id="speed">0</span>
                 KM/H
-
             </div>
-
         </div>
 
-
         <div class="hudBox">
-
-            <div class="label">
-                HP
-            </div>
-
+            <div class="label">HP</div>
             <div class="hpBar">
-
-                <div
-                    class="hp"
-                    id="hp"
-                ></div>
-
+                <div class="hp" id="hp"></div>
             </div>
-
         </div>
 
     </div>
 
 
-    <!-- BOOST -->
+    <!-- NITRO -->
 
-    <div class="boost">
+    <div class="nitro">
 
-        <div class="boostTop">
-
-            <span>
-                🚀 NITRO
-            </span>
-
-            <span>
-                SPACE
-            </span>
-
+        <div class="nitroTop">
+            <span>🚀 NITRO</span>
+            <span>SPACE</span>
         </div>
 
-        <div class="boostBar">
-
+        <div class="nitroBar">
             <div
-                class="boostFill"
-                id="boost"
+                class="nitroFill"
+                id="nitro"
             ></div>
-
         </div>
 
     </div>
@@ -1054,37 +644,40 @@ footer{
     <!-- COUNTDOWN -->
 
     <div
-        class="countdown hidden"
+        class="countdown hide"
         id="countdown"
     >
         3
     </div>
 
 
-    <!-- START OVERLAY -->
+    <!-- START / FINISH -->
 
     <div
-        class="overlay"
-        id="overlay"
+        class="screen"
+        id="screen"
     >
 
-        <div class="modal">
+        <div class="panel">
 
-            <div class="modalIcon">
+            <div
+                class="panelIcon"
+                id="panelIcon"
+            >
                 🏁
             </div>
 
-            <h2 id="modalTitle">
+            <h2 id="panelTitle">
                 READY?
             </h2>
 
-            <p id="modalText">
-                Siapkan mobilmu dan kalahkan
-                dua rival untuk menjadi juara!
+            <p id="panelText">
+                Kalahkan SHADOW dan PHANTOM
+                untuk menjadi juara Grand Prix!
             </p>
 
             <button
-                class="startButton"
+                class="start"
                 onclick="startGame()"
             >
                 🏎️ MULAI BALAPAN
@@ -1097,37 +690,26 @@ footer{
 </div>
 
 
-<!-- =========================
-     SIDE PANEL
-========================= -->
+<!-- SIDE -->
 
 <div class="side">
 
-    <div class="sectionTitle">
+    <div class="title">
         🏆 RACERS
     </div>
 
 
-    <div class="racer active">
+    <div class="racer you">
 
-        <div class="racerIcon">
-            🏎️
-        </div>
+        <div class="icon">🏎️</div>
 
         <div>
-
-            <div class="racerName">
-                YOU
-            </div>
-
-            <div class="racerSmall">
-                STICKMAN
-            </div>
-
+            <div class="name">YOU</div>
+            <div class="small">STICKMAN</div>
         </div>
 
         <div
-            class="position"
+            class="pos"
             id="youPos"
         >
             #1
@@ -1138,24 +720,15 @@ footer{
 
     <div class="racer">
 
-        <div class="racerIcon">
-            🔴
-        </div>
+        <div class="icon">🔴</div>
 
         <div>
-
-            <div class="racerName">
-                SHADOW
-            </div>
-
-            <div class="racerSmall">
-                RIVAL
-            </div>
-
+            <div class="name">SHADOW</div>
+            <div class="small">RIVAL</div>
         </div>
 
         <div
-            class="position"
+            class="pos"
             id="shadowPos"
         >
             #2
@@ -1166,24 +739,15 @@ footer{
 
     <div class="racer">
 
-        <div class="racerIcon">
-            🟣
-        </div>
+        <div class="icon">🟣</div>
 
         <div>
-
-            <div class="racerName">
-                PHANTOM
-            </div>
-
-            <div class="racerSmall">
-                RIVAL
-            </div>
-
+            <div class="name">PHANTOM</div>
+            <div class="small">RIVAL</div>
         </div>
 
         <div
-            class="position"
+            class="pos"
             id="phantomPos"
         >
             #3
@@ -1192,43 +756,25 @@ footer{
     </div>
 
 
-    <!-- CONTROLS -->
-
-    <div class="sectionTitle controls">
+    <div class="title controls">
         🎮 CONTROL
     </div>
 
 
     <div class="keys">
 
-        <div class="key">
-            ←
-        </div>
-
-        <div class="key">
-            ↑
-        </div>
-
-        <div class="key">
-            →
-        </div>
+        <div class="key">←</div>
+        <div class="key">↑</div>
+        <div class="key">→</div>
 
     </div>
 
 
     <div class="keys">
 
-        <div class="key">
-            A
-        </div>
-
-        <div class="key">
-            W
-        </div>
-
-        <div class="key">
-            D
-        </div>
+        <div class="key">A</div>
+        <div class="key">W</div>
+        <div class="key">D</div>
 
     </div>
 
@@ -1236,7 +782,7 @@ footer{
     <div class="keys">
 
         <div class="key space">
-            SPACE = NITRO 🚀
+            SPACE 🚀
         </div>
 
     </div>
@@ -1248,26 +794,24 @@ footer{
 
         <br><br>
 
-        🏁 Selesaikan 3 lap.
-
+        🏁 Selesaikan 3 lap
         <br>
 
-        🚗 Hindari rival.
-
+        🚗 Kalahkan 2 rival
         <br>
 
-        🚀 Gunakan Nitro.
-
+        🚀 Gunakan Nitro
         <br>
 
-        🏆 Jadilah posisi pertama.
+        🏆 Dapatkan posisi #1
 
     </div>
 
 
     <button
-        class="startButton"
+        class="start"
         onclick="startGame()"
+        style="margin-top:18px"
     >
         🏁 MULAI BALAPAN
     </button>
@@ -1279,30 +823,20 @@ footer{
 </div>
 
 
-<footer>
-
-    GRAND PRIX STICKMAN
-    • VERSION 3.0
-    <br><br>
-    © 2026 Stickman Racing
-
-</footer>
-
-
 <script>
 
-/* =====================================================
+/* ==========================================
    CANVAS
-===================================================== */
+========================================== */
 
 const canvas =
-    document.getElementById("canvas");
+    document.getElementById("game");
 
 const ctx =
     canvas.getContext("2d");
 
 
-function resize(){
+function resizeCanvas(){
 
     const rect =
         canvas.getBoundingClientRect();
@@ -1312,105 +846,93 @@ function resize(){
 
     canvas.height =
         rect.height;
-
 }
 
-resize();
+resizeCanvas();
 
 window.addEventListener(
     "resize",
-    resize
+    resizeCanvas
 );
 
 
-/* =====================================================
-   GAME STATE
-===================================================== */
+/* ==========================================
+   GAME DATA
+========================================== */
 
-let gameRunning=false;
+let running = false;
+let paused = false;
 
-let paused=false;
+let playerX = .5;
 
-let countdownActive=false;
+let speed = 0;
 
-let playerX=.5;
+let nitro = 100;
 
-let speed=0;
+let hp = 100;
 
-let maxSpeed=12;
+let roadOffset = 0;
 
-let roadMove=0;
+let lastTime = 0;
 
-let progress=0;
-
-let lap=1;
-
-let hp=100;
-
-let nitro=100;
-
-let keys={};
-
-let lastTime=0;
+let countdownRunning = false;
 
 
-/* =====================================================
-   RACERS
-===================================================== */
+/*
+    TOTAL RACE
 
-let racers=[
+    300 = 3 LAP
+*/
+
+let racers = [
 
     {
         name:"YOU",
-        progress:0,
-        speed:0,
         color:"#00eaff",
-        x:.5
+        x:.50,
+        total:0,
+        baseSpeed:8
     },
 
     {
         name:"SHADOW",
-        progress:0,
-        speed:0,
         color:"#ff3155",
-        x:.38
+        x:.37,
+        total:0,
+        baseSpeed:7.6
     },
 
     {
         name:"PHANTOM",
-        progress:0,
-        speed:0,
         color:"#9d4cff",
-        x:.62
+        x:.63,
+        total:0,
+        baseSpeed:7.3
     }
 
 ];
 
 
-/* =====================================================
+/* ==========================================
    KEYBOARD
-===================================================== */
+========================================== */
+
+let keys = {};
 
 document.addEventListener(
     "keydown",
     function(e){
 
-        keys[e.key.toLowerCase()]=true;
+        keys[e.key.toLowerCase()] = true;
 
-        if(e.code==="Space"){
-
-            keys.space=true;
-
+        if(e.code === "Space"){
+            keys.space = true;
             e.preventDefault();
-
         }
 
         if(e.key.toLowerCase()==="p"){
-
             pauseGame();
-
         }
-
     }
 );
 
@@ -1419,188 +941,537 @@ document.addEventListener(
     "keyup",
     function(e){
 
-        keys[e.key.toLowerCase()]=false;
+        keys[e.key.toLowerCase()] = false;
 
-        if(e.code==="Space"){
-
-            keys.space=false;
-
+        if(e.code === "Space"){
+            keys.space = false;
         }
-
     }
 );
 
 
-/* =====================================================
-   START GAME
-===================================================== */
+/* ==========================================
+   START
+========================================== */
 
 function startGame(){
 
-    gameRunning=false;
+    running = false;
+    paused = false;
 
-    paused=false;
+    playerX = .5;
 
-    playerX=.5;
+    speed = 0;
 
-    speed=0;
+    nitro = 100;
 
-    roadMove=0;
+    hp = 100;
 
-    progress=0;
+    roadOffset = 0;
 
-    lap=1;
-
-    hp=100;
-
-    nitro=100;
-
-    racers[0].progress=0;
-
-    racers[1].progress=0;
-
-    racers[2].progress=0;
+    racers.forEach(
+        r => r.total = 0
+    );
 
     document
-        .getElementById("overlay")
-        .classList.add("hidden");
+        .getElementById("screen")
+        .classList.add("hide");
 
-    countdown();
-
+    startCountdown();
 }
 
 
-/* =====================================================
+/* ==========================================
    COUNTDOWN
-===================================================== */
+========================================== */
 
-function countdown(){
+function startCountdown(){
 
-    countdownActive=true;
+    countdownRunning = true;
 
     const box =
         document.getElementById("countdown");
 
-    box.classList.remove("hidden");
+    box.classList.remove("hide");
 
-    let number=3;
+    let number = 3;
 
-    box.innerText=number;
+    box.innerText = number;
 
-    const timer=setInterval(()=>{
+    let timer =
+        setInterval(
+            function(){
 
-        number--;
+                number--;
 
-        if(number>0){
+                if(number > 0){
 
-            box.innerText=number;
+                    box.innerText =
+                        number;
 
-        }else{
+                }
 
-            box.innerText="GO!";
+                else{
 
-            setTimeout(()=>{
+                    box.innerText =
+                        "GO!";
 
-                box.classList.add("hidden");
+                    setTimeout(
+                        function(){
 
-                countdownActive=false;
+                            box.classList.add(
+                                "hide"
+                            );
 
-                gameRunning=true;
+                            countdownRunning=false;
 
-            },700);
+                            running=true;
 
-            clearInterval(timer);
+                        },
+                        600
+                    );
 
-        }
+                    clearInterval(timer);
+                }
 
-    },800);
-
+            },
+            800
+        );
 }
 
 
-/* =====================================================
+/* ==========================================
    PAUSE
-===================================================== */
+========================================== */
 
 function pauseGame(){
 
-    if(!gameRunning)
+    if(!running)
         return;
 
-    paused=!paused;
+    paused = !paused;
 
     if(paused){
 
-        showOverlay(
+        showScreen(
             "⏸️",
             "PAUSED",
             "Tekan tombol PAUSE lagi untuk melanjutkan."
         );
 
-    }else{
+    }
+    else{
 
         document
-            .getElementById("overlay")
-            .classList.add("hidden");
+            .getElementById("screen")
+            .classList.add("hide");
 
     }
-
 }
 
 
-/* =====================================================
+/* ==========================================
    HELP
-===================================================== */
+========================================== */
 
-function showHelp(){
+function help(){
 
-    showOverlay(
+    showScreen(
         "🎮",
         "CARA BERMAIN",
-        "Gunakan A/D atau tombol panah untuk bergerak. Tekan SPACE untuk menggunakan Nitro. Selesaikan 3 lap dan kalahkan rival."
+        "Gunakan A / D atau ← / → untuk menggerakkan mobil. Tekan SPACE untuk Nitro. Selesaikan 3 lap dan jadilah juara!"
     );
-
 }
 
 
-/* =====================================================
-   OVERLAY
-===================================================== */
+/* ==========================================
+   SCREEN
+========================================== */
 
-function showOverlay(
+function showScreen(
     icon,
     title,
     text
 ){
 
-    document
-        .getElementById("modalIcon")
-        .innerText=icon;
+    document.getElementById(
+        "panelIcon"
+    ).innerText = icon;
 
-    document
-        .getElementById("modalTitle")
-        .innerText=title;
+    document.getElementById(
+        "panelTitle"
+    ).innerText = title;
 
-    document
-        .getElementById("modalText")
-        .innerText=text;
+    document.getElementById(
+        "panelText"
+    ).innerText = text;
 
-    document
-        .getElementById("overlay")
-        .classList.remove("hidden");
-
+    document.getElementById(
+        "screen"
+    ).classList.remove("hide");
 }
 
 
-/* =====================================================
+/* ==========================================
+   UPDATE GAME
+========================================== */
+
+function update(dt){
+
+    if(
+        !running ||
+        paused ||
+        countdownRunning
+    ){
+        return;
+    }
+
+
+    /* MOVE LEFT */
+
+    if(
+        keys["arrowleft"] ||
+        keys["a"]
+    ){
+
+        playerX -=
+            dt * .65;
+
+    }
+
+
+    /* MOVE RIGHT */
+
+    if(
+        keys["arrowright"] ||
+        keys["d"]
+    ){
+
+        playerX +=
+            dt * .65;
+
+    }
+
+
+    /* BATAS JALAN */
+
+    playerX =
+        Math.max(
+            .34,
+            Math.min(
+                .66,
+                playerX
+            )
+        );
+
+
+    /* ACCELERATION */
+
+    speed +=
+        dt * 3;
+
+
+    /* NITRO */
+
+    if(
+        keys.space &&
+        nitro > 0
+    ){
+
+        speed +=
+            dt * 7;
+
+        nitro -=
+            dt * 30;
+
+    }
+    else{
+
+        nitro +=
+            dt * 6;
+
+    }
+
+
+    speed =
+        Math.min(
+            speed,
+            14
+        );
+
+
+    nitro =
+        Math.max(
+            0,
+            Math.min(
+                100,
+                nitro
+            )
+        );
+
+
+    /* ROAD */
+
+    roadOffset +=
+        speed * dt * 60;
+
+
+    /*
+        PLAYER TOTAL DISTANCE
+
+        Semakin besar = semakin
+        dekat finish
+    */
+
+    racers[0].total +=
+        speed * dt;
+
+
+    /* RIVAL 1 */
+
+    racers[1].total +=
+        racers[1].baseSpeed * dt;
+
+
+    /* RIVAL 2 */
+
+    racers[2].total +=
+        racers[2].baseSpeed * dt;
+
+
+    /* COLLISION */
+
+    checkCollision();
+
+
+    /* FINISH */
+
+    if(
+        racers[0].total >= 300
+    ){
+
+        finishRace();
+
+        return;
+    }
+
+
+    updateHUD();
+}
+
+
+/* ==========================================
+   COLLISION
+========================================== */
+
+function checkCollision(){
+
+    const playerY =
+        canvas.height - 125;
+
+
+    for(
+        let i=1;
+        i<racers.length;
+        i++
+    ){
+
+        let rival =
+            racers[i];
+
+
+        /*
+           Rival muncul di depan
+           berdasarkan progress.
+        */
+
+        let difference =
+            rival.total -
+            racers[0].total;
+
+
+        let rivalY =
+            playerY -
+            difference * 55;
+
+
+        /*
+           Hanya cek kalau dekat
+        */
+
+        if(
+            Math.abs(rivalY-playerY)<65
+            &&
+            Math.abs(
+                rival.x-playerX
+            )<.08
+        ){
+
+            hp -= .5;
+
+            speed *= .97;
+
+            /*
+               Dorong sedikit
+               supaya tidak terus
+               menempel.
+            */
+
+            if(
+                playerX <
+                rival.x
+            ){
+
+                playerX-=.01;
+
+            }
+            else{
+
+                playerX+=.01;
+
+            }
+        }
+    }
+
+
+    if(hp<=0){
+
+        gameOver();
+
+    }
+}
+
+
+/* ==========================================
+   GET POSITION
+========================================== */
+
+function getPositions(){
+
+    return [...racers].sort(
+        function(a,b){
+
+            return b.total-a.total;
+
+        }
+    );
+}
+
+
+/* ==========================================
+   HUD
+========================================== */
+
+function updateHUD(){
+
+    const sorted =
+        getPositions();
+
+
+    const playerPosition =
+        sorted.indexOf(
+            racers[0]
+        ) + 1;
+
+
+    /*
+       LAP
+
+       0-99   = LAP 1
+       100-199 = LAP 2
+       200-299 = LAP 3
+    */
+
+    let currentLap =
+        Math.floor(
+            racers[0].total / 100
+        ) + 1;
+
+
+    currentLap =
+        Math.min(
+            currentLap,
+            3
+        );
+
+
+    document.getElementById(
+        "position"
+    ).innerText =
+        playerPosition + " / 3";
+
+
+    document.getElementById(
+        "lap"
+    ).innerText =
+        currentLap;
+
+
+    document.getElementById(
+        "speed"
+    ).innerText =
+        Math.floor(
+            speed * 20
+        );
+
+
+    document.getElementById(
+        "hp"
+    ).style.width =
+        hp + "%";
+
+
+    document.getElementById(
+        "nitro"
+    ).style.width =
+        nitro + "%";
+
+
+    document.getElementById(
+        "youPos"
+    ).innerText =
+        "#" +
+        (
+            sorted.indexOf(
+                racers[0]
+            )+1
+        );
+
+
+    document.getElementById(
+        "shadowPos"
+    ).innerText =
+        "#" +
+        (
+            sorted.indexOf(
+                racers[1]
+            )+1
+        );
+
+
+    document.getElementById(
+        "phantomPos"
+    ).innerText =
+        "#" +
+        (
+            sorted.indexOf(
+                racers[2]
+            )+1
+        );
+}
+
+
+/* ==========================================
    DRAW BACKGROUND
-===================================================== */
+========================================== */
 
 function drawBackground(){
 
-    const w=canvas.width;
+    const w =
+        canvas.width;
 
-    const h=canvas.height;
+    const h =
+        canvas.height;
 
 
     let gradient =
@@ -1613,20 +1484,21 @@ function drawBackground(){
 
     gradient.addColorStop(
         0,
-        "#07132c"
+        "#07142d"
     );
 
     gradient.addColorStop(
         .5,
-        "#101f42"
+        "#0d2140"
     );
 
     gradient.addColorStop(
         1,
-        "#03050b"
+        "#03070d"
     );
 
-    ctx.fillStyle=gradient;
+    ctx.fillStyle =
+        gradient;
 
     ctx.fillRect(
         0,
@@ -1640,16 +1512,18 @@ function drawBackground(){
 
     for(
         let i=0;
-        i<80;
+        i<70;
         i++
     ){
 
-        let x=(i*83)%w;
+        const x =
+            (i*97)%w;
 
-        let y=(i*47)%260;
+        const y =
+            (i*53)%260;
 
-        ctx.fillStyle=
-            "rgba(255,255,255,.55)";
+        ctx.fillStyle =
+            "rgba(255,255,255,.5)";
 
         ctx.fillRect(
             x,
@@ -1657,7 +1531,6 @@ function drawBackground(){
             2,
             2
         );
-
     }
 
 
@@ -1669,52 +1542,56 @@ function drawBackground(){
         i++
     ){
 
-        let x=i*(w/30);
+        const x =
+            i*(w/30);
 
-        let height=
+        const height =
             35+(i%6)*18;
 
-        ctx.fillStyle=
-            "#080d1b";
+        ctx.fillStyle =
+            "#070d1b";
 
         ctx.fillRect(
             x,
-            290-height,
+            300-height,
             30,
             height
         );
-
     }
-
 }
 
 
-/* =====================================================
+/* ==========================================
    DRAW ROAD
-===================================================== */
+========================================== */
 
 function drawRoad(){
 
-    const w=canvas.width;
+    const w =
+        canvas.width;
 
-    const h=canvas.height;
+    const h =
+        canvas.height;
 
-    const roadWidth=w*.58;
 
-    const left=
+    const roadWidth =
+        w*.58;
+
+    const left =
         (w-roadWidth)/2;
 
-    const right=
+    const right =
         left+roadWidth;
 
 
     /* GRASS */
 
-    ctx.fillStyle="#06130d";
+    ctx.fillStyle =
+        "#03140e";
 
     ctx.fillRect(
         0,
-        260,
+        270,
         w,
         h
     );
@@ -1722,45 +1599,50 @@ function drawRoad(){
 
     /* ROAD */
 
-    ctx.fillStyle="#202532";
+    ctx.fillStyle =
+        "#222833";
 
     ctx.fillRect(
         left,
-        260,
+        270,
         roadWidth,
         h
     );
 
 
-    /* EDGE */
+    /* NEON EDGE */
 
-    ctx.fillStyle="#00eaff";
+    ctx.fillStyle =
+        "#00eaff";
 
     ctx.fillRect(
         left,
-        260,
+        270,
         5,
         h
     );
 
     ctx.fillRect(
         right-5,
-        260,
+        270,
         5,
         h
     );
 
 
-    /* LANE */
+    /* ROAD CENTER */
 
     for(
-        let y=260-roadMove%100;
+        let y =
+            270-roadOffset%100;
+
         y<h;
-        y+=95
+
+        y+=100
     ){
 
-        ctx.fillStyle=
-            "rgba(255,255,255,.55)";
+        ctx.fillStyle =
+            "rgba(255,255,255,.6)";
 
         ctx.fillRect(
             w/2-3,
@@ -1768,19 +1650,22 @@ function drawRoad(){
             6,
             55
         );
-
     }
 
 
-    /* EDGE MARKINGS */
+    /* EDGE WHITE */
 
     for(
-        let y=260-roadMove%55;
+        let y =
+            270-roadOffset%55;
+
         y<h;
+
         y+=55
     ){
 
-        ctx.fillStyle="#ffffff";
+        ctx.fillStyle =
+            "white";
 
         ctx.fillRect(
             left,
@@ -1795,27 +1680,27 @@ function drawRoad(){
             12,
             25
         );
-
     }
-
 }
 
 
-/* =====================================================
+/* ==========================================
    DRAW CAR
-===================================================== */
+========================================== */
 
 function drawCar(
     x,
     y,
     color,
-    scale=1,
-    player=false
+    scale,
+    glow
 ){
 
-    const w=45*scale;
+    const w =
+        46*scale;
 
-    const h=75*scale;
+    const h =
+        75*scale;
 
 
     ctx.save();
@@ -1826,18 +1711,20 @@ function drawCar(
     );
 
 
-    if(player){
+    if(glow){
 
-        ctx.shadowBlur=25;
+        ctx.shadowBlur =
+            30;
 
-        ctx.shadowColor="#00eaff";
-
+        ctx.shadowColor =
+            "#00eaff";
     }
 
 
     /* BODY */
 
-    ctx.fillStyle=color;
+    ctx.fillStyle =
+        color;
 
     ctx.beginPath();
 
@@ -1846,7 +1733,7 @@ function drawCar(
         -h/2,
         w,
         h,
-        11
+        12
     );
 
     ctx.fill();
@@ -1857,14 +1744,15 @@ function drawCar(
 
     /* WINDOW */
 
-    ctx.fillStyle="#07111f";
+    ctx.fillStyle =
+        "#050c18";
 
     ctx.beginPath();
 
     ctx.roundRect(
-        -w*.3,
+        -w*.30,
         -h*.27,
-        w*.6,
+        w*.60,
         h*.23,
         6
     );
@@ -1872,12 +1760,13 @@ function drawCar(
     ctx.fill();
 
 
-    /* FRONT LIGHT */
+    /* LIGHT */
 
-    ctx.fillStyle="#ffffff";
+    ctx.fillStyle =
+        "white";
 
     ctx.fillRect(
-        -w*.3,
+        -w*.30,
         -h*.42,
         w*.18,
         6
@@ -1891,12 +1780,13 @@ function drawCar(
     );
 
 
-    /* REAR LIGHT */
+    /* REAR */
 
-    ctx.fillStyle="#ff1645";
+    ctx.fillStyle =
+        "#ff1645";
 
     ctx.fillRect(
-        -w*.3,
+        -w*.30,
         h*.35,
         w*.18,
         6
@@ -1912,7 +1802,8 @@ function drawCar(
 
     /* WHEELS */
 
-    ctx.fillStyle="#030408";
+    ctx.fillStyle =
+        "#020307";
 
     ctx.fillRect(
         -w*.62,
@@ -1944,286 +1835,12 @@ function drawCar(
 
 
     ctx.restore();
-
 }
 
 
-/* =====================================================
-   UPDATE GAME
-===================================================== */
-
-function update(dt){
-
-    if(
-        !gameRunning ||
-        paused ||
-        countdownActive
-    )
-        return;
-
-
-    /* MOVEMENT */
-
-    if(
-        keys["arrowleft"] ||
-        keys["a"]
-    ){
-
-        playerX-=dt*.65;
-
-    }
-
-
-    if(
-        keys["arrowright"] ||
-        keys["d"]
-    ){
-
-        playerX+=dt*.65;
-
-    }
-
-
-    playerX=
-        Math.max(
-            .33,
-            Math.min(
-                .67,
-                playerX
-            )
-        );
-
-
-    /* NITRO */
-
-    if(
-        keys.space &&
-        nitro>0
-    ){
-
-        speed+=dt*10;
-
-        nitro-=dt*28;
-
-    }else{
-
-        speed+=dt*4;
-
-        nitro+=dt*7;
-
-    }
-
-
-    speed=
-        Math.min(
-            maxSpeed,
-            speed
-        );
-
-
-    nitro=
-        Math.max(
-            0,
-            Math.min(
-                100,
-                nitro
-            )
-        );
-
-
-    /* ROAD */
-
-    roadMove+=
-        speed*dt*65;
-
-
-    /* PLAYER PROGRESS */
-
-    racers[0].progress+=
-        speed*dt;
-
-
-    /* RIVALS */
-
-    racers[1].progress+=
-        (7.3+Math.sin(Date.now()/1200)*.7)*dt;
-
-    racers[2].progress+=
-        (6.9+Math.cos(Date.now()/1400)*.7)*dt;
-
-
-    /* LAP */
-
-    if(
-        racers[0].progress>=100
-    ){
-
-        racers[0].progress-=100;
-
-        lap++;
-
-        if(lap>3){
-
-            finishRace();
-
-            return;
-
-        }
-
-    }
-
-
-    /* COLLISION */
-
-    for(
-        let i=1;
-        i<3;
-        i++
-    ){
-
-        let rival=
-            racers[i];
-
-        let rivalY=
-            360+
-            (
-                (
-                    rival.progress
-                )*3
-            )%230;
-
-        let playerY=
-            canvas.height-120;
-
-
-        if(
-            Math.abs(
-                playerX*canvas.width-
-                rival.x*canvas.width
-            )<45
-            &&
-            Math.abs(
-                playerY-rivalY
-            )<55
-        ){
-
-            hp-=dt*35;
-
-            speed*=.95;
-
-        }
-
-    }
-
-
-    if(hp<=0){
-
-        gameOver();
-
-    }
-
-
-    updateHUD();
-
-}
-
-
-/* =====================================================
-   POSITION
-===================================================== */
-
-function getPositions(){
-
-    let sorted=
-        [...racers].sort(
-            (a,b)=>
-                b.progress-a.progress
-        );
-
-    return sorted;
-
-}
-
-
-/* =====================================================
-   HUD
-===================================================== */
-
-function updateHUD(){
-
-    document.getElementById(
-        "speed"
-    ).innerText=
-        Math.floor(speed*20);
-
-
-    document.getElementById(
-        "lap"
-    ).innerText=
-        Math.min(lap,3);
-
-
-    document.getElementById(
-        "hp"
-    ).style.width=
-        hp+"%";
-
-
-    document.getElementById(
-        "boost"
-    ).style.width=
-        nitro+"%";
-
-
-    let sorted=
-        getPositions();
-
-
-    let playerPosition=
-        sorted.indexOf(
-            racers[0]
-        )+1;
-
-
-    document.getElementById(
-        "position"
-    ).innerText=
-        playerPosition+" / 3";
-
-
-    document.getElementById(
-        "youPos"
-    ).innerText=
-        "#"+playerPosition;
-
-
-    document.getElementById(
-        "shadowPos"
-    ).innerText=
-        "#"+
-        (
-            sorted.indexOf(
-                racers[1]
-            )+1
-        );
-
-
-    document.getElementById(
-        "phantomPos"
-    ).innerText=
-        "#"+
-        (
-            sorted.indexOf(
-                racers[2]
-            )+1
-        );
-
-}
-
-
-/* =====================================================
-   DRAW
-===================================================== */
+/* ==========================================
+   DRAW GAME
+========================================== */
 
 function draw(){
 
@@ -2232,45 +1849,64 @@ function draw(){
     drawRoad();
 
 
-    const w=canvas.width;
+    const playerY =
+        canvas.height-125;
 
-    const h=canvas.height;
 
+    /*
+       DRAW RIVALS
 
-    /* RIVALS */
+       Difference total distance
+       menentukan posisi vertikal.
+    */
 
     for(
         let i=1;
-        i<3;
+        i<racers.length;
         i++
     ){
 
-        let rival=
+        const rival =
             racers[i];
 
-        let y=
-            360+
-            (
-                (
-                    rival.progress*3
-                )%230
+        const difference =
+            rival.total-
+            racers[0].total;
+
+
+        let y =
+            playerY-
+            difference*55;
+
+
+        /*
+           Kalau terlalu jauh
+           di belakang, tetap
+           tidak perlu digambar.
+        */
+
+        if(
+            y>-100 &&
+            y<canvas.height+100
+        ){
+
+            drawCar(
+                rival.x*canvas.width,
+                y,
+                rival.color,
+                .85,
+                false
             );
 
-        drawCar(
-            rival.x*w,
-            y,
-            rival.color,
-            .85
-        );
-
+        }
     }
 
 
     /* PLAYER */
 
     drawCar(
-        playerX*w,
-        h-120,
+        playerX*canvas.width,
+        playerY,
         "#00eaff",
         1,
         true
@@ -2281,186 +1917,177 @@ function draw(){
 
     if(
         keys.space &&
-        nitro>0
+        nitro>0 &&
+        running
     ){
 
-        ctx.fillStyle="#ff9900";
+        ctx.fillStyle =
+            "#ff9d00";
 
         ctx.beginPath();
 
         ctx.moveTo(
-            playerX*w-10,
-            h-78
+            playerX*canvas.width-10,
+            playerY+37
         );
 
         ctx.lineTo(
-            playerX*w,
-            h-40
+            playerX*canvas.width,
+            playerY+75
         );
 
         ctx.lineTo(
-            playerX*w+10,
-            h-78
+            playerX*canvas.width+10,
+            playerY+37
         );
 
         ctx.fill();
-
     }
-
 }
 
 
-/* =====================================================
-   FINISH RACE
-===================================================== */
+/* ==========================================
+   FINISH
+========================================== */
 
 function finishRace(){
 
-    gameRunning=false;
+    running=false;
 
-    let sorted=
+    const sorted =
         getPositions();
 
-    let playerPosition=
+
+    const playerPosition =
         sorted.indexOf(
             racers[0]
         )+1;
 
 
-    let names=
-        sorted.map(
-            r=>r.name
-        );
+    /*
+       PODIUM ORDER
+
+       Juara 2 | Juara 1 | Juara 3
+    */
+
+    const order=[
+        sorted[1],
+        sorted[0],
+        sorted[2]
+    ];
 
 
-    let medals=[
-        "🥇",
+    const classes=[
+        "second",
+        "first",
+        "third"
+    ];
+
+
+    const medals=[
         "🥈",
+        "🥇",
         "🥉"
     ];
 
 
-    let podiumHTML="";
-
-
-    /*
-       Podium ditampilkan
-       sesuai hasil race
-    */
-
-    let order=[
-        1,
-        0,
-        2
-    ];
+    let podium="";
 
 
     for(
-        let index of order
+        let i=0;
+        i<3;
+        i++
     ){
 
-        let racer=
-            sorted[index];
+        podium+=`
 
-        let place=
-            index+1;
-
-        podiumHTML+=`
-
-            <div class="place place${place}">
+            <div class="podiumItem ${classes[i]}">
 
                 <div class="medal">
-                    ${medals[index]}
+                    ${medals[i]}
                 </div>
 
-                <div class="placeName">
-                    ${racer.name}
-                </div>
-
-                <div class="placeNumber">
-                    ${place}
+                <div class="podiumName">
+                    ${order[i].name}
                 </div>
 
             </div>
 
         `;
-
     }
 
 
     document.getElementById(
-        "modalIcon"
-    ).innerText=
+        "panelIcon"
+    ).innerText =
         playerPosition===1
         ? "🏆"
         : "🏁";
 
 
     document.getElementById(
-        "modalTitle"
-    ).innerText=
+        "panelTitle"
+    ).innerText =
         playerPosition===1
         ? "YOU ARE THE CHAMPION!"
         : "RACE FINISHED";
 
 
     document.getElementById(
-        "modalText"
-    ).innerHTML=`
+        "panelText"
+    ).innerHTML = `
 
         <div class="podium">
 
-            ${podiumHTML}
+            ${podium}
 
         </div>
 
         <b>
-            Posisi kamu:
-            #${playerPosition}
+            Posisi kamu: #${playerPosition}
         </b>
 
         <br><br>
 
         ${
             playerPosition===1
-            ? "🔥 Luar biasa! Kamu berhasil menjadi juara Grand Prix!"
-            : "Balapan selesai! Coba lagi untuk merebut posisi pertama."
+            ? "🔥 LUAR BIASA! Kamu menjadi JUARA 1!"
+            : "Coba lagi untuk merebut posisi pertama!"
         }
 
     `;
 
 
     document.getElementById(
-        "overlay"
-    ).classList.remove("hidden");
-
+        "screen"
+    ).classList.remove("hide");
 }
 
 
-/* =====================================================
+/* ==========================================
    GAME OVER
-===================================================== */
+========================================== */
 
 function gameOver(){
 
-    gameRunning=false;
+    running=false;
 
-    showOverlay(
+    showScreen(
         "💥",
         "GAME OVER",
-        "HP mobilmu habis! Coba balapan lagi dan kalahkan semua rival."
+        "HP mobilmu habis. Coba lagi dan hindari rival!"
     );
-
 }
 
 
-/* =====================================================
+/* ==========================================
    GAME LOOP
-===================================================== */
+========================================== */
 
-function loop(time){
+function gameLoop(time){
 
-    let dt=
+    let dt =
         (time-lastTime)/1000;
 
     lastTime=time;
@@ -2474,18 +2101,20 @@ function loop(time){
 
     draw();
 
-
-    requestAnimationFrame(loop);
-
+    requestAnimationFrame(
+        gameLoop
+    );
 }
 
 
-requestAnimationFrame(loop);
+requestAnimationFrame(
+    gameLoop
+);
 
 
-/* =====================================================
-   INITIAL HUD
-===================================================== */
+/* ==========================================
+   INITIAL
+========================================== */
 
 updateHUD();
 
